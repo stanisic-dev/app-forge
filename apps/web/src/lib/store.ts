@@ -108,7 +108,13 @@ export function reduce(state: UiState, e: AgentEvent, price?: Price): UiState {
       };
       s.fileVersion = state.fileVersion + 1;
       const verb = e.change === 'create' ? 'Created' : e.change === 'delete' ? 'Deleted' : 'Edited';
-      log({ kind: 'file', title: `${verb} ${e.path}`, detail: `+${e.added} −${e.removed}`, path: e.path, patch: e.patch });
+      log({
+        kind: 'file',
+        title: `${verb} ${e.path}`,
+        detail: `+${e.added} −${e.removed}`,
+        path: e.path,
+        patch: e.patch,
+      });
       break;
     }
     case 'file_read':
@@ -125,7 +131,10 @@ export function reduce(state: UiState, e: AgentEvent, price?: Price): UiState {
       break;
     }
     case 'usage':
-      s.usage = { inputTokens: state.usage.inputTokens + e.usage.inputTokens, outputTokens: state.usage.outputTokens + e.usage.outputTokens };
+      s.usage = {
+        inputTokens: state.usage.inputTokens + e.usage.inputTokens,
+        outputTokens: state.usage.outputTokens + e.usage.outputTokens,
+      };
       s.costUsd = state.costUsd + costUsd(e.usage, price);
       s.model = e.model;
       break;
@@ -133,7 +142,12 @@ export function reduce(state: UiState, e: AgentEvent, price?: Price): UiState {
       s.status = e.reason === 'finished' ? 'finished' : e.reason === 'cancelled' ? 'stopped' : 'capped';
       log({
         kind: 'done',
-        title: e.reason === 'finished' ? 'Finished' : e.reason === 'cancelled' ? 'Stopped' : 'Iteration cap reached',
+        title:
+          e.reason === 'finished'
+            ? 'Finished'
+            : e.reason === 'cancelled'
+              ? 'Stopped'
+              : 'Iteration cap reached',
         detail: e.summary,
         ok: e.reason === 'finished',
       });

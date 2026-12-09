@@ -16,17 +16,33 @@ const env = {
 let server: Server | null = null;
 afterEach(() => new Promise<void>((r) => (server ? server.close(() => r()) : r())));
 
-async function start(overrides: Record<string, string> = {}, upstream?: (url: string, init: RequestInit) => Promise<Response>) {
+async function start(
+  overrides: Record<string, string> = {},
+  upstream?: (url: string, init: RequestInit) => Promise<Response>,
+) {
   const seen: { url: string; headers: Record<string, string>; body: string }[] = [];
-  const fetchImpl = upstream ?? (async (url: string, init: RequestInit) => {
-    seen.push({ url, headers: init.headers as Record<string, string>, body: String(init.body) });
-    return new Response(JSON.stringify({ content: [{ type: 'text', text: 'hi' }], usage: { input_tokens: 3, output_tokens: 1 }, stop_reason: 'end_turn' }), { status: 200 });
-  });
+  const fetchImpl =
+    upstream ??
+    (async (url: string, init: RequestInit) => {
+      seen.push({ url, headers: init.headers as Record<string, string>, body: String(init.body) });
+      return new Response(
+        JSON.stringify({
+          content: [{ type: 'text', text: 'hi' }],
+          usage: { input_tokens: 3, output_tokens: 1 },
+          stop_reason: 'end_turn',
+        }),
+        { status: 200 },
+      );
+    });
   server = createProxy(loadConfig({ ...env, ...overrides }), fetchImpl);
   await new Promise<void>((r) => server!.listen(0, '127.0.0.1', () => r()));
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   const post = (body: unknown, headers: Record<string, string> = {}) =>
-    fetch(`${base}/api/chat`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
+    fetch(`${base}/api/chat`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...headers },
+      body: typeof body === 'string' ? body : JSON.stringify(body),
+    });
   return { base, post, seen };
 }
 
@@ -40,7 +56,9 @@ describe('config', () => {
       'APP_FORGE_ALLOWED_MODELS is empty',
     ]);
     expect(validateConfig(loadConfig(env))).toEqual([]);
-    expect(validateConfig(loadConfig({ ...env, APP_FORGE_RATE_LIMIT: '0' }))).toEqual(['APP_FORGE_RATE_LIMIT must be > 0']);
+    expect(validateConfig(loadConfig({ ...env, APP_FORGE_RATE_LIMIT: '0' }))).toEqual([
+      'APP_FORGE_RATE_LIMIT must be > 0',
+    ]);
     expect(loadConfig({ ...env, APP_FORGE_PROVIDER: 'openai' }).provider).toBe('openai');
   });
 });
@@ -69,14 +87,20 @@ describe('proxy', () => {
     expect((await post(ok, { origin: 'https://evil.example' })).status).toBe(403);
     const good = await post(ok, { origin: 'https://app.example' });
     expect(good.headers.get('access-control-allow-origin')).toBe('https://app.example');
-    const pre = await fetch(`${base}/api/chat`, { method: 'OPTIONS', headers: { origin: 'https://app.example' } });
+    const pre = await fetch(`${base}/api/chat`, {
+      method: 'OPTIONS',
+      headers: { origin: 'https://app.example' },
+    });
     expect(pre.status).toBe(204);
     expect((await fetch(`${base}/healthz`)).status).toBe(200);
     expect((await fetch(`${base}/other`)).status).toBe(404);
   });
 
   it('rate-limits per client and never leaks the upstream key in errors', async () => {
-    const { post } = await start({}, async () => new Response('denied sk-server-side-secret', { status: 401 }));
+    const { post } = await start(
+      {},
+      async () => new Response('denied sk-server-side-secret', { status: 401 }),
+    );
     const first = await post(ok);
     expect(first.status).toBe(502);
     expect(await first.text()).not.toContain('sk-server-side-secret');

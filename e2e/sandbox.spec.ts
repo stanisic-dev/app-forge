@@ -22,7 +22,13 @@ test('generated code cannot reach the host, the network or navigate the page', a
     return route.abort();
   });
   await page.setContent('<p id="host-secret">host only</p>');
-  const html = buildPreview(new VirtualFS({ 'index.html': '<html><body><img src="https://example.com/pixel.png"><form id="f" action="https://example.com/steal"><button>go</button></form><script src="probe.js"></script></body></html>', 'probe.js': probe })).html;
+  const html = buildPreview(
+    new VirtualFS({
+      'index.html':
+        '<html><body><img src="https://example.com/pixel.png"><form id="f" action="https://example.com/steal"><button>go</button></form><script src="probe.js"></script></body></html>',
+      'probe.js': probe,
+    }),
+  ).html;
   const result = await page.evaluate(
     ([srcdoc, sandbox, csp]) =>
       new Promise<Record<string, string>>((resolve) => {

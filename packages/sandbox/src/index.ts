@@ -1,5 +1,14 @@
 export { VirtualFS, normalizePath, PathError, LIMITS, type FileChange } from './vfs.js';
-export { diffLines, toHunks, diffStats, unifiedPatch, parsePatch, type Hunk, type LineOp, type DiffStats } from './diff.js';
+export {
+  diffLines,
+  toHunks,
+  diffStats,
+  unifiedPatch,
+  parsePatch,
+  type Hunk,
+  type LineOp,
+  type DiffStats,
+} from './diff.js';
 export { renderDiffHtml, escapeHtml } from './render-diff.js';
 export { runChecks, formatProblems, type CheckResult, type Problem, type CheckOptions } from './check.js';
 export {

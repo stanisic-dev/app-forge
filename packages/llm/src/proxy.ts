@@ -24,10 +24,20 @@ export class ProxyProvider implements Provider {
       this.#fetch,
       this.#url,
       {},
-      { model: this.model, messages: req.messages, ...(req.maxTokens !== undefined ? { maxTokens: req.maxTokens } : {}) },
+      {
+        model: this.model,
+        messages: req.messages,
+        ...(req.maxTokens !== undefined ? { maxTokens: req.maxTokens } : {}),
+      },
       req.signal,
     )) as Partial<ChatResult>;
-    if (typeof json.text !== 'string' || !json.usage) throw new ProviderError('proxy: malformed response', undefined, false);
-    return { text: json.text, usage: json.usage, model: json.model ?? this.model, stopReason: json.stopReason ?? 'other' };
+    if (typeof json.text !== 'string' || !json.usage)
+      throw new ProviderError('proxy: malformed response', undefined, false);
+    return {
+      text: json.text,
+      usage: json.usage,
+      model: json.model ?? this.model,
+      stopReason: json.stopReason ?? 'other',
+    };
   }
 }

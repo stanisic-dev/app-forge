@@ -29,7 +29,10 @@ const theme = EditorView.theme({
   '.cm-changedLine': { background: 'var(--add-bg) !important' },
   '.cm-changedText': { background: 'var(--add-strong) !important' },
   '.cm-deletedChunk': { background: 'var(--del-bg) !important' },
-  '.cm-deletedChunk del, .cm-deletedText': { background: 'var(--del-strong) !important', textDecoration: 'none' },
+  '.cm-deletedChunk del, .cm-deletedText': {
+    background: 'var(--del-strong) !important',
+    textDecoration: 'none',
+  },
   '.cm-insertedLine': { background: 'var(--add-bg) !important' },
   '.cm-changeGutter': { width: '3px', paddingLeft: '0' },
   '.cm-changedLineGutter': { background: 'var(--add)' },
@@ -64,7 +67,14 @@ export function mountEditor(
     ...lang(path),
   ];
   if (mode === 'diff') {
-    extensions.push(unifiedMergeView({ original: original ?? '', mergeControls: false, highlightChanges: true, gutter: true }));
+    extensions.push(
+      unifiedMergeView({
+        original: original ?? '',
+        mergeControls: false,
+        highlightChanges: true,
+        gutter: true,
+      }),
+    );
   }
   return new EditorView({ parent, state: EditorState.create({ doc, extensions }) });
 }

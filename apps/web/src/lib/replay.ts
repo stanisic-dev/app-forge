@@ -4,7 +4,12 @@ import { validateEvents } from '@app-forge/agent';
 /** Real gaps longer than this are compressed (model calls take seconds). */
 export const MAX_GAP_MS = 1400;
 /** Floor so that file diffs stay readable for a moment. */
-export const MIN_GAP_MS: Partial<Record<AgentEvent['type'], number>> = { file_diff: 420, check_result: 500, plan: 300, note: 450 };
+export const MIN_GAP_MS: Partial<Record<AgentEvent['type'], number>> = {
+  file_diff: 420,
+  check_result: 500,
+  plan: 300,
+  note: 450,
+};
 
 export function delayFor(prev: AgentEvent | undefined, next: AgentEvent, speed: number): number {
   const real = prev ? Math.max(0, next.at - prev.at) : 0;

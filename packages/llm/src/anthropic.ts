@@ -71,7 +71,8 @@ export class AnthropicProvider implements Provider {
       text,
       model: json.model ?? this.model,
       usage: { inputTokens: json.usage?.input_tokens ?? 0, outputTokens: json.usage?.output_tokens ?? 0 },
-      stopReason: json.stop_reason === 'end_turn' ? 'end' : json.stop_reason === 'max_tokens' ? 'length' : 'other',
+      stopReason:
+        json.stop_reason === 'end_turn' ? 'end' : json.stop_reason === 'max_tokens' ? 'length' : 'other',
     };
   }
 }

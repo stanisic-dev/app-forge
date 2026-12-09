@@ -1,5 +1,21 @@
-import { addUsage, isAbortError, sleep, throwIfAborted, type ChatMessage, type Provider, type Usage } from '@app-forge/llm';
-import { diffLines, diffStats, formatProblems, runChecks, unifiedPatch, type CheckResult, type VirtualFS } from '@app-forge/sandbox';
+import {
+  addUsage,
+  isAbortError,
+  sleep,
+  throwIfAborted,
+  type ChatMessage,
+  type Provider,
+  type Usage,
+} from '@app-forge/llm';
+import {
+  diffLines,
+  diffStats,
+  formatProblems,
+  runChecks,
+  unifiedPatch,
+  type CheckResult,
+  type VirtualFS,
+} from '@app-forge/sandbox';
 import { PROTOCOL_VERSION, type AgentEvent, type AgentEventBody, type PlanStep } from './events.js';
 import { parseActions, type Action } from './protocol.js';
 import { SYSTEM_PROMPT, userTurn } from './prompt.js';
@@ -70,7 +86,13 @@ export async function runAgent(opts: RunOptions): Promise<RunResult> {
   let checkedAfterWrite = false;
 
   const emit = (body: AgentEventBody): void => {
-    const event = { v: PROTOCOL_VERSION, runId, seq: seq.next++, at: Math.round(clock()), ...body } as AgentEvent;
+    const event = {
+      v: PROTOCOL_VERSION,
+      runId,
+      seq: seq.next++,
+      at: Math.round(clock()),
+      ...body,
+    } as AgentEvent;
     opts.onEvent?.(event);
   };
 
@@ -114,7 +136,10 @@ export async function runAgent(opts: RunOptions): Promise<RunResult> {
       for (let i = 0; i < actions.length; i++) {
         if (signal?.aborted) {
           const skipped = actions.length - i;
-          history.push({ role: 'user', content: `[stopped by the user; ${skipped} remaining action(s) were not applied]` });
+          history.push({
+            role: 'user',
+            content: `[stopped by the user; ${skipped} remaining action(s) were not applied]`,
+          });
           throwIfAborted(signal);
         }
         if (actionDelayMs > 0 && i > 0) {
@@ -122,14 +147,19 @@ export async function runAgent(opts: RunOptions): Promise<RunResult> {
             await sleep(actionDelayMs, signal);
           } catch {
             // Aborted during the pause: record it like any other stop between actions.
-            history.push({ role: 'user', content: `[stopped by the user; ${actions.length - i} remaining action(s) were not applied]` });
+            history.push({
+              role: 'user',
+              content: `[stopped by the user; ${actions.length - i} remaining action(s) were not applied]`,
+            });
             throwIfAborted(signal);
           }
         }
         const action = actions[i] as Action;
         switch (action.kind) {
           case 'plan':
-            plan = action.steps.slice(0, 10).map((title, idx) => ({ id: idx + 1, title, status: idx === 0 ? 'active' : 'pending' }));
+            plan = action.steps
+              .slice(0, 10)
+              .map((title, idx) => ({ id: idx + 1, title, status: idx === 0 ? 'active' : 'pending' }));
             emit({ type: 'plan', steps: plan.map((s) => ({ ...s })) });
             results.push(`plan: ${plan.length} steps recorded`);
             break;
@@ -139,7 +169,8 @@ export async function runAgent(opts: RunOptions): Promise<RunResult> {
           case 'write':
           case 'delete': {
             try {
-              const change = action.kind === 'write' ? fs.write(action.path, action.content) : fs.delete(action.path);
+              const change =
+                action.kind === 'write' ? fs.write(action.path, action.content) : fs.delete(action.path);
               if (!change) {
                 results.push(`delete ${action.path}: no such file`);
                 break;
@@ -173,7 +204,11 @@ export async function runAgent(opts: RunOptions): Promise<RunResult> {
               break;
             }
             emit({ type: 'file_read', path: action.path, found: content !== undefined });
-            results.push(content === undefined ? `read ${action.path}: no such file` : `read ${action.path}:\n${content}`);
+            results.push(
+              content === undefined
+                ? `read ${action.path}: no such file`
+                : `read ${action.path}:\n${content}`,
+            );
             break;
           }
           case 'list':
@@ -208,7 +243,12 @@ export async function runAgent(opts: RunOptions): Promise<RunResult> {
       }
       history.push({ role: 'user', content: results.join('\n\n') });
     }
-    emit({ type: 'done', reason: 'max_iterations', summary: `Stopped after ${maxIterations} iterations.`, iterations });
+    emit({
+      type: 'done',
+      reason: 'max_iterations',
+      summary: `Stopped after ${maxIterations} iterations.`,
+      iterations,
+    });
     return { reason: 'max_iterations', iterations, usage: total };
   } catch (err) {
     if (isAbortError(err) || signal?.aborted) {
@@ -228,7 +268,11 @@ async function callWithRetry(
 ) {
   for (let attempt = 0; ; attempt++) {
     try {
-      return await provider.chat({ messages, maxTokens: o.maxTokens, ...(o.signal ? { signal: o.signal } : {}) });
+      return await provider.chat({
+        messages,
+        maxTokens: o.maxTokens,
+        ...(o.signal ? { signal: o.signal } : {}),
+      });
     } catch (err) {
       const retryable = (err as { retryable?: boolean }).retryable === true;
       if (!retryable || attempt >= o.retries || isAbortError(err)) throw err;

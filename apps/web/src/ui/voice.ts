@@ -13,7 +13,10 @@ export function voiceSupported(): boolean {
   return Boolean(w.SpeechRecognition ?? w.webkitSpeechRecognition);
 }
 
-export function startDictation(onText: (text: string, final: boolean) => void, onEnd: () => void): () => void {
+export function startDictation(
+  onText: (text: string, final: boolean) => void,
+  onEnd: () => void,
+): () => void {
   const w = window as unknown as Record<string, RecognitionCtor | undefined>;
   const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
   if (!Ctor) {
@@ -25,7 +28,10 @@ export function startDictation(onText: (text: string, final: boolean) => void, o
   rec.interimResults = true;
   rec.continuous = true;
   rec.addEventListener('result', (ev: Event) => {
-    const e = ev as unknown as { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> };
+    const e = ev as unknown as {
+      resultIndex: number;
+      results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>;
+    };
     let text = '';
     let final = true;
     for (let i = e.resultIndex; i < e.results.length; i++) {

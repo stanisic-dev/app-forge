@@ -16,7 +16,9 @@ describe('MockProvider', () => {
   it('derives usage from text length unless it is fixed', async () => {
     const derived = await new MockProvider({ turns: ['12345678'] }).chat(req);
     expect(derived.usage).toEqual({ inputTokens: 2, outputTokens: 2 });
-    const fixed = await new MockProvider({ turns: ['x'], usage: { inputTokens: 9, outputTokens: 9 } }).chat(req);
+    const fixed = await new MockProvider({ turns: ['x'], usage: { inputTokens: 9, outputTokens: 9 } }).chat(
+      req,
+    );
     expect(fixed.usage).toEqual({ inputTokens: 9, outputTokens: 9 });
   });
 
@@ -33,7 +35,9 @@ describe('MockProvider', () => {
   it('rejects at once when the signal is already aborted', async () => {
     const ac = new AbortController();
     ac.abort();
-    await expect(new MockProvider({ turns: ['x'] }).chat({ ...req, signal: ac.signal })).rejects.toMatchObject({
+    await expect(
+      new MockProvider({ turns: ['x'] }).chat({ ...req, signal: ac.signal }),
+    ).rejects.toMatchObject({
       name: 'AbortError',
     });
     await expect(sleep(10, ac.signal)).rejects.toMatchObject({ name: 'AbortError' });
@@ -42,7 +46,9 @@ describe('MockProvider', () => {
 
 describe('pricing', () => {
   it('computes cost per million tokens and adds usage', () => {
-    expect(costUsd({ inputTokens: 1_000_000, outputTokens: 500_000 }, { input: 3, output: 15 })).toBeCloseTo(10.5);
+    expect(costUsd({ inputTokens: 1_000_000, outputTokens: 500_000 }, { input: 3, output: 15 })).toBeCloseTo(
+      10.5,
+    );
     expect(costUsd({ inputTokens: 10, outputTokens: 10 }, undefined)).toBe(0);
     expect(addUsage({ inputTokens: 1, outputTokens: 2 }, { inputTokens: 3, outputTokens: 4 })).toEqual({
       inputTokens: 4,

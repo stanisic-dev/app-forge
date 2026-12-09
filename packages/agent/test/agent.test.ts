@@ -13,14 +13,27 @@ describe('runAgent', () => {
   it('plans, writes, checks and finishes', async () => {
     const fs = new VirtualFS();
     const c = collect();
-    const provider = new MockProvider({ turns: [writeAll('<check/>'), '<step n="2"/><finish>A click counter.</finish>'] });
+    const provider = new MockProvider({
+      turns: [writeAll('<check/>'), '<step n="2"/><finish>A click counter.</finish>'],
+    });
     const res = await runAgent({ provider, fs, instruction: 'A click counter', onEvent: c.onEvent });
     expect(res.reason).toBe('finished');
     expect(res.iterations).toBe(2);
     expect(fs.list()).toEqual(['app.js', 'index.html', 'style.css']);
     expect(c.types()).toEqual([
-      'run_start', 'iteration', 'usage', 'plan', 'file_diff', 'file_diff', 'file_diff', 'check_result',
-      'iteration', 'usage', 'plan', 'plan', 'done',
+      'run_start',
+      'iteration',
+      'usage',
+      'plan',
+      'file_diff',
+      'file_diff',
+      'file_diff',
+      'check_result',
+      'iteration',
+      'usage',
+      'plan',
+      'plan',
+      'done',
     ]);
     expect(validateEvents(c.events)).toEqual([]);
     const diff = c.events.find((e) => e.type === 'file_diff');
@@ -28,7 +41,9 @@ describe('runAgent', () => {
     const last = c.events.at(-1);
     expect(last).toMatchObject({ type: 'done', reason: 'finished', summary: 'A click counter.' });
     const finalPlan = c.events.filter((e) => e.type === 'plan').at(-1);
-    expect(finalPlan && finalPlan.type === 'plan' && finalPlan.steps.every((s) => s.status === 'done')).toBe(true);
+    expect(finalPlan && finalPlan.type === 'plan' && finalPlan.steps.every((s) => s.status === 'done')).toBe(
+      true,
+    );
   });
 
   it('recovers after a failing check by feeding the problems back', async () => {
@@ -48,7 +63,9 @@ describe('runAgent', () => {
     });
     const res = await runAgent({ provider, fs, instruction: 'counter', onEvent: c.onEvent });
     expect(res.reason).toBe('finished');
-    const checks = c.events.filter((e) => e.type === 'check_result').map((e) => e.type === 'check_result' && e.ok);
+    const checks = c.events
+      .filter((e) => e.type === 'check_result')
+      .map((e) => e.type === 'check_result' && e.ok);
     expect(checks).toEqual([false, true]);
     const modify = c.events.filter((e) => e.type === 'file_diff').at(-1);
     expect(modify).toMatchObject({ path: 'app.js', change: 'modify', added: 2, removed: 1 });
@@ -74,7 +91,13 @@ describe('runAgent', () => {
   it('stops at the iteration cap', async () => {
     const c = collect();
     const provider = new MockProvider({ turns: Array.from({ length: 10 }, () => '<list/>') });
-    const res = await runAgent({ provider, fs: new VirtualFS(), instruction: 'x', maxIterations: 3, onEvent: c.onEvent });
+    const res = await runAgent({
+      provider,
+      fs: new VirtualFS(),
+      instruction: 'x',
+      maxIterations: 3,
+      onEvent: c.onEvent,
+    });
     expect(res).toMatchObject({ reason: 'max_iterations', iterations: 3 });
     expect(provider.calls).toHaveLength(3);
     expect(c.events.at(-1)).toMatchObject({ type: 'done', reason: 'max_iterations' });
@@ -136,7 +159,12 @@ describe('runAgent', () => {
   it('cancels before starting when the signal is already aborted', async () => {
     const ac = new AbortController();
     ac.abort();
-    const res = await runAgent({ provider: new MockProvider({ turns: [] }), fs: new VirtualFS(), instruction: 'x', signal: ac.signal });
+    const res = await runAgent({
+      provider: new MockProvider({ turns: [] }),
+      fs: new VirtualFS(),
+      instruction: 'x',
+      signal: ac.signal,
+    });
     expect(res).toMatchObject({ reason: 'cancelled', iterations: 0 });
   });
 
@@ -148,14 +176,25 @@ describe('runAgent', () => {
       chat: async () => {
         calls++;
         if (calls < 3) throw new ProviderError('rate limited', 429, true);
-        return { text: '<write path="index.html"><html><body>ok</body></html></write><finish>ok</finish>', model: 'f', usage: { inputTokens: 1, outputTokens: 1 }, stopReason: 'end' as const };
+        return {
+          text: '<write path="index.html"><html><body>ok</body></html></write><finish>ok</finish>',
+          model: 'f',
+          usage: { inputTokens: 1, outputTokens: 1 },
+          stopReason: 'end' as const,
+        };
       },
     };
-    expect((await runAgent({ provider: flaky, fs: new VirtualFS(), instruction: 'x', retryDelayMs: 1 })).reason).toBe('finished');
+    expect(
+      (await runAgent({ provider: flaky, fs: new VirtualFS(), instruction: 'x', retryDelayMs: 1 })).reason,
+    ).toBe('finished');
     expect(calls).toBe(3);
 
     const c = collect();
-    const dead = { id: 'dead', model: 'd', chat: async () => Promise.reject(new ProviderError('key rejected', 401, false)) };
+    const dead = {
+      id: 'dead',
+      model: 'd',
+      chat: async () => Promise.reject(new ProviderError('key rejected', 401, false)),
+    };
     const res = await runAgent({ provider: dead, fs: new VirtualFS(), instruction: 'x', onEvent: c.onEvent });
     expect(res.reason).toBe('error');
     expect(c.events.at(-1)).toMatchObject({ type: 'error', message: 'key rejected', retryable: false });
@@ -185,7 +224,9 @@ describe('runAgent', () => {
     const res = await runAgent({ provider, fs: new VirtualFS(), instruction: 'x', onEvent: c.onEvent });
     expect(res.reason).toBe('finished');
     expect(c.events.find((e) => e.type === 'note')).toMatchObject({ text: 'I think we should build it.' });
-    expect(c.events.filter((e) => e.type === 'file_diff').map((e) => e.type === 'file_diff' && e.change)).toEqual(['create', 'delete', 'create']);
+    expect(
+      c.events.filter((e) => e.type === 'file_diff').map((e) => e.type === 'file_diff' && e.change),
+    ).toEqual(['create', 'delete', 'create']);
     expect(c.events.at(-1)).toMatchObject({ type: 'done', summary: 'Done.' });
   });
 });

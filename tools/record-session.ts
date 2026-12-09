@@ -21,7 +21,7 @@ const STOP_AFTER = Number(process.env.APP_FORGE_STOP_AFTER ?? 2);
 
 const PROMPTS = [
   'A habit tracker with dark mode. Add a habit by name, tick it off for each day of the current week (Mon-Sun), show the current streak per habit, delete a habit, and keep everything in localStorage. A light/dark toggle in the header that remembers the choice.',
-  'Continue from where you stopped, and add a weekly completion bar at the top that shows how many of this week\'s checkboxes are ticked.',
+  "Continue from where you stopped, and add a weekly completion bar at the top that shows how many of this week's checkboxes are ticked.",
 ];
 
 if (!baseUrl || !model) {
@@ -42,7 +42,9 @@ const provider: Provider = {
     if (++calls > MAX_CALLS) throw new Error(`call budget of ${MAX_CALLS} used up`);
     const t = Date.now();
     const res = await inner.chat({ ...req, temperature: 0.2 });
-    console.error(`call ${calls}: ${Date.now() - t} ms, ${res.usage.inputTokens} in / ${res.usage.outputTokens} out`);
+    console.error(
+      `call ${calls}: ${Date.now() - t} ms, ${res.usage.inputTokens} in / ${res.usage.outputTokens} out`,
+    );
     return res;
   },
 };
@@ -51,7 +53,9 @@ const session = new Session({ provider, maxIterations: 8 });
 let writes = 0;
 let interrupted = false;
 session.subscribe((e) => {
-  console.error(`[${e.runId} #${e.seq} +${e.at}ms] ${e.type}${'path' in e ? ` ${e.path}` : ''}${e.type === 'check_result' ? ` ok=${e.ok}` : ''}`);
+  console.error(
+    `[${e.runId} #${e.seq} +${e.at}ms] ${e.type}${'path' in e ? ` ${e.path}` : ''}${e.type === 'check_result' ? ` ok=${e.ok}` : ''}`,
+  );
   if (e.type === 'file_diff' && !interrupted && ++writes >= STOP_AFTER) {
     interrupted = true;
     void session.stop();

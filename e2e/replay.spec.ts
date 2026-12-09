@@ -8,10 +8,11 @@ const recording = JSON.parse(readFileSync('apps/web/public/replays/habit-tracker
 
 // Final file contents according to the recording itself.
 const expected: Record<string, string> = {};
-for (const e of recording.events) if (e.type === 'file_diff' && e.path) {
-  if (e.content === null) delete expected[e.path];
-  else expected[e.path] = e.content as string;
-}
+for (const e of recording.events)
+  if (e.type === 'file_diff' && e.path) {
+    if (e.content === null) delete expected[e.path];
+    else expected[e.path] = e.content as string;
+  }
 
 test.beforeEach(({ page }) => forbidNativeDialogs(page));
 

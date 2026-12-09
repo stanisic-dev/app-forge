@@ -28,14 +28,21 @@ export function turnsFromRecording(rec: Recording): string[] {
         break;
       case 'plan': {
         const key = e.steps.map((s) => s.title).join('\n');
-        if (!planSent.has(key) && e.steps.every((s, i) => (i === 0 ? s.status === 'active' : s.status === 'pending'))) {
+        if (
+          !planSent.has(key) &&
+          e.steps.every((s, i) => (i === 0 ? s.status === 'active' : s.status === 'pending'))
+        ) {
           planSent.add(key);
           parts?.push(`<plan>\n${e.steps.map((s, i) => `${i + 1}. ${s.title}`).join('\n')}\n</plan>`);
         }
         break;
       }
       case 'file_diff':
-        parts?.push(e.content === null ? `<delete path="${e.path}"/>` : `<write path="${e.path}">\n${e.content}</write>`);
+        parts?.push(
+          e.content === null
+            ? `<delete path="${e.path}"/>`
+            : `<write path="${e.path}">\n${e.content}</write>`,
+        );
         break;
       case 'file_read':
         parts?.push(`<read path="${e.path}"/>`);

@@ -35,7 +35,8 @@ export function diffLines(before: string, after: string): LineOp[] {
     const next = v.slice();
     for (let k = -d; k <= d; k += 2) {
       let x: number;
-      if (k === -d || (k !== d && (v[offset + k - 1] ?? 0) < (v[offset + k + 1] ?? 0))) x = v[offset + k + 1] ?? 0;
+      if (k === -d || (k !== d && (v[offset + k - 1] ?? 0) < (v[offset + k + 1] ?? 0)))
+        x = v[offset + k + 1] ?? 0;
       else x = (v[offset + k - 1] ?? 0) + 1;
       let y = x - k;
       while (x < n && y < m && a[x] === b[y]) {
@@ -132,7 +133,10 @@ export function diffStats(ops: LineOp[]): DiffStats {
 /** A standard unified patch. `before === null` means a new file. */
 export function unifiedPatch(path: string, before: string | null, after: string | null, context = 3): string {
   const hunks = toHunks(diffLines(before ?? '', after ?? ''), context);
-  const header = [`--- ${before === null ? '/dev/null' : `a/${path}`}`, `+++ ${after === null ? '/dev/null' : `b/${path}`}`];
+  const header = [
+    `--- ${before === null ? '/dev/null' : `a/${path}`}`,
+    `+++ ${after === null ? '/dev/null' : `b/${path}`}`,
+  ];
   const body = hunks.flatMap((h) => [
     `@@ -${h.oldLines === 0 ? h.oldStart - 1 : h.oldStart},${h.oldLines} +${h.newLines === 0 ? h.newStart - 1 : h.newStart},${h.newLines} @@`,
     ...h.lines.map((l) => `${l.type}${l.text}`),

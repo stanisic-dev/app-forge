@@ -24,7 +24,11 @@ export interface CheckOptions {
 const FORBIDDEN: { re: RegExp; rule: string; message: string }[] = [
   { re: /\beval\s*\(/, rule: 'no-eval', message: 'eval() is not allowed' },
   { re: /\bnew\s+Function\s*\(/, rule: 'no-eval', message: 'new Function() is not allowed' },
-  { re: /\b(alert|confirm|prompt)\s*\(/, rule: 'no-native-dialog', message: 'use an in-page modal instead of a native dialog' },
+  {
+    re: /\b(alert|confirm|prompt)\s*\(/,
+    rule: 'no-native-dialog',
+    message: 'use an in-page modal instead of a native dialog',
+  },
   { re: /\bdocument\.write\s*\(/, rule: 'no-document-write', message: 'document.write() is not allowed' },
 ];
 
@@ -43,12 +47,25 @@ function checkJs(file: string, code: string, problems: Problem[]): void {
         message: 'the preview runs plain scripts: use globals instead of import/export',
       });
     } else {
-      problems.push({ file, ...(e.loc ? { line: e.loc.line } : {}), severity: 'error', rule: 'syntax', message });
+      problems.push({
+        file,
+        ...(e.loc ? { line: e.loc.line } : {}),
+        severity: 'error',
+        rule: 'syntax',
+        message,
+      });
     }
   }
   for (const f of FORBIDDEN) {
     const m = f.re.exec(code);
-    if (m) problems.push({ file, line: lineOf(code, m.index), severity: 'error', rule: f.rule, message: f.message });
+    if (m)
+      problems.push({
+        file,
+        line: lineOf(code, m.index),
+        severity: 'error',
+        rule: f.rule,
+        message: f.message,
+      });
   }
   if (/\bfetch\s*\(|XMLHttpRequest|WebSocket\s*\(/.test(code)) {
     problems.push({
@@ -68,13 +85,24 @@ function checkCss(file: string, css: string, problems: Problem[]): void {
     if (c === '{') depth++;
     if (c === '}') depth--;
     if (depth < 0) {
-      problems.push({ file, line: lineOf(stripped, i), severity: 'error', rule: 'css-braces', message: 'unexpected "}"' });
+      problems.push({
+        file,
+        line: lineOf(stripped, i),
+        severity: 'error',
+        rule: 'css-braces',
+        message: 'unexpected "}"',
+      });
       return;
     }
   }
   if (depth !== 0) problems.push({ file, severity: 'error', rule: 'css-braces', message: 'unclosed "{"' });
   if (/@import\s/.test(stripped)) {
-    problems.push({ file, severity: 'warning', rule: 'no-import', message: '@import is not inlined by the preview' });
+    problems.push({
+      file,
+      severity: 'warning',
+      rule: 'no-import',
+      message: '@import is not inlined by the preview',
+    });
   }
 }
 
@@ -96,10 +124,22 @@ function checkHtml(file: string, html: string, fs: VirtualFS, problems: Problem[
     }
     const target = resolveLocal(file, ref.url);
     if (!fs.has(target)) {
-      problems.push({ file, line, severity: 'error', rule: 'missing-file', message: `${ref.url} does not exist` });
+      problems.push({
+        file,
+        line,
+        severity: 'error',
+        rule: 'missing-file',
+        message: `${ref.url} does not exist`,
+      });
     }
     if (ref.kind === 'script' && ref.type === 'module') {
-      problems.push({ file, line, severity: 'error', rule: 'no-modules', message: 'type="module" is not supported in the preview' });
+      problems.push({
+        file,
+        line,
+        severity: 'error',
+        rule: 'no-modules',
+        message: 'type="module" is not supported in the preview',
+      });
     }
   }
   const inline = /<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script\s*>/gi;

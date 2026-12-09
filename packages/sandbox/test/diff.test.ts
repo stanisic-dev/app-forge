@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { diffLines, diffStats, parsePatch, renderDiffHtml, toHunks, unifiedPatch, escapeHtml } from '../src/index.js';
+import {
+  diffLines,
+  diffStats,
+  parsePatch,
+  renderDiffHtml,
+  toHunks,
+  unifiedPatch,
+  escapeHtml,
+} from '../src/index.js';
 
 function apply(ops: ReturnType<typeof diffLines>, side: 'old' | 'new'): string[] {
   return ops.filter((o) => (side === 'old' ? o.type !== '+' : o.type !== '-')).map((o) => o.text);

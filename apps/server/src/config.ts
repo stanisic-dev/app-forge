@@ -15,7 +15,11 @@ export interface ServerConfig {
   maxTokens: number;
 }
 
-const list = (v: string | undefined) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+const list = (v: string | undefined) =>
+  (v ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
 
 export function loadConfig(env: Record<string, string | undefined>): ServerConfig {
   return {

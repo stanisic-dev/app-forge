@@ -5,7 +5,12 @@ export function openModal(opts: {
   title: string;
   icon?: string;
   body: HTMLElement | string;
-  actions: { label: string; kind?: 'primary' | 'danger' | 'ghost'; onClick?: () => boolean | void; id?: string }[];
+  actions: {
+    label: string;
+    kind?: 'primary' | 'danger' | 'ghost';
+    onClick?: () => boolean | void;
+    id?: string;
+  }[];
 }): () => void {
   const previous = document.activeElement as HTMLElement | null;
   const backdrop = document.createElement('div');
@@ -36,7 +41,9 @@ export function openModal(opts: {
     footer.append(b);
   }
   const focusables = () =>
-    [...backdrop.querySelectorAll<HTMLElement>('button, input, textarea, [tabindex="0"]')].filter((el) => !el.hasAttribute('disabled'));
+    [...backdrop.querySelectorAll<HTMLElement>('button, input, textarea, [tabindex="0"]')].filter(
+      (el) => !el.hasAttribute('disabled'),
+    );
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
       e.preventDefault();
@@ -61,7 +68,10 @@ export function openModal(opts: {
   });
   backdrop.querySelector('.modal-x')?.addEventListener('click', close);
   document.body.append(backdrop);
-  (body.querySelector<HTMLElement>('input, textarea') ?? footer.querySelector<HTMLElement>('.primary, .danger, button'))?.focus();
+  (
+    body.querySelector<HTMLElement>('input, textarea') ??
+    footer.querySelector<HTMLElement>('.primary, .danger, button')
+  )?.focus();
   return close;
 }
 

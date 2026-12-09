@@ -57,7 +57,10 @@ export function parseActions(text: string): Parsed {
       const close = text.indexOf(`</${tag}>`, afterOpen);
       if (close === -1) {
         const path = attr(attrs, 'path');
-        actions.push({ kind: 'invalid', reason: `<${tag}${path ? ` path="${path}"` : ''}> was not closed (reply cut off?)` });
+        actions.push({
+          kind: 'invalid',
+          reason: `<${tag}${path ? ` path="${path}"` : ''}> was not closed (reply cut off?)`,
+        });
         cursor = text.length;
         OPEN.lastIndex = text.length;
         break;
@@ -73,12 +76,18 @@ export function parseActions(text: string): Parsed {
           .split('\n')
           .map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim())
           .filter(Boolean);
-        actions.push(steps.length ? { kind: 'plan', steps } : { kind: 'invalid', reason: '<plan> had no steps' });
+        actions.push(
+          steps.length ? { kind: 'plan', steps } : { kind: 'invalid', reason: '<plan> had no steps' },
+        );
         break;
       }
       case 'write': {
         const path = attr(attrs, 'path');
-        actions.push(path ? { kind: 'write', path, content: fileBody(body) } : { kind: 'invalid', reason: '<write> needs path="..."' });
+        actions.push(
+          path
+            ? { kind: 'write', path, content: fileBody(body) }
+            : { kind: 'invalid', reason: '<write> needs path="..."' },
+        );
         break;
       }
       case 'delete':
@@ -90,7 +99,11 @@ export function parseActions(text: string): Parsed {
       case 'step': {
         const n = Number(attr(attrs, 'n'));
         const status = attr(attrs, 'status') === 'active' ? 'active' : 'done';
-        actions.push(Number.isInteger(n) && n > 0 ? { kind: 'step', n, status } : { kind: 'invalid', reason: '<step> needs n="1"' });
+        actions.push(
+          Number.isInteger(n) && n > 0
+            ? { kind: 'step', n, status }
+            : { kind: 'invalid', reason: '<step> needs n="1"' },
+        );
         break;
       }
       case 'list':

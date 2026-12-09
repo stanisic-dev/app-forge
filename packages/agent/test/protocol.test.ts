@@ -51,7 +51,10 @@ p { color: red; }
   it('reports a reply cut off inside a write', () => {
     const { actions } = parseActions('<write path="a.js">ok</write><write path="b.js">const x = 1');
     expect(actions[0]).toMatchObject({ kind: 'write', path: 'a.js' });
-    expect(actions[1]).toEqual({ kind: 'invalid', reason: '<write path="b.js"> was not closed (reply cut off?)' });
+    expect(actions[1]).toEqual({
+      kind: 'invalid',
+      reason: '<write path="b.js"> was not closed (reply cut off?)',
+    });
   });
 
   it('reports missing attributes and empty plans', () => {

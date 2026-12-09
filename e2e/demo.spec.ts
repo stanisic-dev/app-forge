@@ -30,6 +30,8 @@ test('demo: sending while running interrupts the current run', async ({ page }) 
   await expect(page.locator('#send-label')).toHaveText('Interrupt & send');
   await page.locator('#prompt').fill('Actually, make it purple.');
   await page.locator('#send').click();
-  await expect.poll(async () => (await appState(page)).log.filter((l) => l.title === 'Stopped').length).toBe(1);
+  await expect
+    .poll(async () => (await appState(page)).log.filter((l) => l.title === 'Stopped').length)
+    .toBe(1);
   await waitForStatus(page, 'finished', 45_000);
 });

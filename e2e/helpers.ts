@@ -1,7 +1,12 @@
 import { expect, type Page } from '@playwright/test';
 
 export interface AppHandle {
-  state: { status: string; files: Record<string, { content: string | null }>; plan: { status: string }[]; log: { title: string }[] };
+  state: {
+    status: string;
+    files: Record<string, { content: string | null }>;
+    plan: { status: string }[];
+    log: { title: string }[];
+  };
   mode: string;
 }
 

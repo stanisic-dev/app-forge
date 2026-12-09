@@ -8,5 +8,7 @@ if (problems.length) {
   process.exit(1);
 }
 createProxy(config).listen(config.port, config.host, () => {
-  console.log(`app-forge proxy on http://${config.host}:${config.port} → ${config.provider} (${config.allowedModels.join(', ')})`);
+  console.log(
+    `app-forge proxy on http://${config.host}:${config.port} → ${config.provider} (${config.allowedModels.join(', ')})`,
+  );
 });

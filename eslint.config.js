@@ -4,7 +4,14 @@ import globals from 'globals';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/coverage/**', 'node_modules/**', 'test-results/**', 'playwright-report/**', 'docs/media/**'],
+    ignores: [
+      '**/dist/**',
+      '**/coverage/**',
+      'node_modules/**',
+      'test-results/**',
+      'playwright-report/**',
+      'docs/media/**',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -13,7 +20,11 @@ export default tseslint.config(
     rules: {
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       'no-alert': 'error',
-      'no-restricted-globals': ['error', { name: 'confirm', message: 'Use the in-page modal.' }, { name: 'prompt', message: 'Use the in-page modal.' }],
+      'no-restricted-globals': [
+        'error',
+        { name: 'confirm', message: 'Use the in-page modal.' },
+        { name: 'prompt', message: 'Use the in-page modal.' },
+      ],
     },
   },
 );

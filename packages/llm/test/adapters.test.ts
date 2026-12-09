@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { inspect } from 'node:util';
-import { AnthropicProvider, MemoryKey, OpenAIProvider, ProviderError, redact, type FetchLike } from '../src/index.js';
+import {
+  AnthropicProvider,
+  MemoryKey,
+  OpenAIProvider,
+  ProviderError,
+  redact,
+  type FetchLike,
+} from '../src/index.js';
 
 interface Captured {
   url: string;
@@ -37,7 +44,12 @@ describe('AnthropicProvider', () => {
       ),
     });
     const res = await p.chat({ messages, maxTokens: 100 });
-    expect(res).toEqual({ text: 'hello', model: 'claude-x', usage: { inputTokens: 12, outputTokens: 3 }, stopReason: 'end' });
+    expect(res).toEqual({
+      text: 'hello',
+      model: 'claude-x',
+      usage: { inputTokens: 12, outputTokens: 3 },
+      stopReason: 'end',
+    });
     expect(seen[0]?.url).toBe('https://api.anthropic.com/v1/messages');
     const headers = seen[0]?.init.headers as Record<string, string>;
     expect(headers['x-api-key']).toBe('sk-ant-test-1234567890');
@@ -64,7 +76,11 @@ describe('AnthropicProvider', () => {
 
   it('turns 401 into a non-retryable error that does not echo the key', async () => {
     const key = 'sk-ant-secret-abcdef';
-    const p = new AnthropicProvider({ key: new MemoryKey(key), model: 'm', fetch: fakeFetch(401, `bad key ${key}`) });
+    const p = new AnthropicProvider({
+      key: new MemoryKey(key),
+      model: 'm',
+      fetch: fakeFetch(401, `bad key ${key}`),
+    });
     const err = (await p.chat({ messages }).catch((e: unknown) => e)) as ProviderError;
     expect(err).toBeInstanceOf(ProviderError);
     expect(err.retryable).toBe(false);
@@ -73,7 +89,11 @@ describe('AnthropicProvider', () => {
 
   it('marks 429 and 5xx as retryable', async () => {
     for (const status of [429, 503]) {
-      const p = new AnthropicProvider({ key: new MemoryKey('k-123456789'), model: 'm', fetch: fakeFetch(status, 'x') });
+      const p = new AnthropicProvider({
+        key: new MemoryKey('k-123456789'),
+        model: 'm',
+        fetch: fakeFetch(status, 'x'),
+      });
       const err = (await p.chat({ messages }).catch((e: unknown) => e)) as ProviderError;
       expect(err.retryable).toBe(true);
       expect(err.status).toBe(status);
@@ -172,12 +192,25 @@ describe('ProxyProvider', () => {
     const p = new ProxyProvider({
       url: 'https://proxy.example/',
       model: 'claude-a',
-      fetch: fakeFetch(200, { text: 'ok', usage: { inputTokens: 1, outputTokens: 1 }, stopReason: 'end' }, seen),
+      fetch: fakeFetch(
+        200,
+        { text: 'ok', usage: { inputTokens: 1, outputTokens: 1 }, stopReason: 'end' },
+        seen,
+      ),
     });
-    expect(await p.chat({ messages, maxTokens: 10 })).toEqual({ text: 'ok', usage: { inputTokens: 1, outputTokens: 1 }, model: 'claude-a', stopReason: 'end' });
+    expect(await p.chat({ messages, maxTokens: 10 })).toEqual({
+      text: 'ok',
+      usage: { inputTokens: 1, outputTokens: 1 },
+      model: 'claude-a',
+      stopReason: 'end',
+    });
     expect(seen[0]?.url).toBe('https://proxy.example/api/chat');
     expect(JSON.stringify(seen[0]?.init.headers)).not.toMatch(/key|authorization/i);
-    const bad = new ProxyProvider({ url: 'https://proxy.example', model: 'm', fetch: fakeFetch(200, { nope: true }) });
+    const bad = new ProxyProvider({
+      url: 'https://proxy.example',
+      model: 'm',
+      fetch: fakeFetch(200, { nope: true }),
+    });
     await expect(bad.chat({ messages })).rejects.toThrow(/malformed/);
   });
 });

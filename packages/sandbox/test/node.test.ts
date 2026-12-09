@@ -12,10 +12,19 @@ describe('node mode', () => {
   });
 
   it('bundles modules with esbuild and reports build errors as problems', async () => {
-    const ok = await bundleCheck(new VirtualFS({ 'main.js': 'import { n } from "./n.js"; console.log(n);', 'n.js': 'export const n = 2;' }), 'main.js');
+    const ok = await bundleCheck(
+      new VirtualFS({
+        'main.js': 'import { n } from "./n.js"; console.log(n);',
+        'n.js': 'export const n = 2;',
+      }),
+      'main.js',
+    );
     expect(ok.ok).toBe(true);
     expect(ok.code).toContain('console.log');
-    const bad = await bundleCheck(new VirtualFS({ 'main.js': 'import { n } from "./missing.js";' }), 'main.js');
+    const bad = await bundleCheck(
+      new VirtualFS({ 'main.js': 'import { n } from "./missing.js";' }),
+      'main.js',
+    );
     expect(bad.ok).toBe(false);
     expect(bad.problems[0]?.rule).toBe('esbuild');
   });

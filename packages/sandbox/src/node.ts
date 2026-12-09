@@ -34,7 +34,8 @@ export async function bundleCheck(fs: VirtualFS, entry: string): Promise<CheckRe
     });
     return { ok: true, problems: [], checked: fs.list().length, code: out.outputFiles[0]?.text ?? '' };
   } catch (err) {
-    const errors = (err as { errors?: { text: string; location?: { file: string; line: number } }[] }).errors ?? [];
+    const errors =
+      (err as { errors?: { text: string; location?: { file: string; line: number } }[] }).errors ?? [];
     return {
       ok: false,
       checked: fs.list().length,

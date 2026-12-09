@@ -9,7 +9,11 @@ export class PathError extends Error {
 
 /** `./src//app.js` → `src/app.js`. Rejects absolute paths, `..`, hidden files and odd characters. */
 export function normalizePath(input: string): string {
-  const parts = input.trim().replace(/\\/g, '/').split('/').filter((p) => p !== '' && p !== '.');
+  const parts = input
+    .trim()
+    .replace(/\\/g, '/')
+    .split('/')
+    .filter((p) => p !== '' && p !== '.');
   const path = parts.join('/');
   if (input.trim().startsWith('/')) throw new PathError(`absolute paths are not allowed: ${input}`);
   if (parts.includes('..')) throw new PathError(`".." is not allowed: ${input}`);
@@ -39,7 +43,8 @@ export class VirtualFS {
   write(path: string, content: string): FileChange {
     const p = normalizePath(path);
     const bytes = new TextEncoder().encode(content).length;
-    if (bytes > LIMITS.maxFileBytes) throw new PathError(`${p} is ${bytes} bytes, limit ${LIMITS.maxFileBytes}`);
+    if (bytes > LIMITS.maxFileBytes)
+      throw new PathError(`${p} is ${bytes} bytes, limit ${LIMITS.maxFileBytes}`);
     if (!this.#files.has(p) && this.#files.size >= LIMITS.maxFiles) {
       throw new PathError(`file limit reached (${LIMITS.maxFiles})`);
     }

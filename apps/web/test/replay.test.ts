@@ -49,7 +49,18 @@ describe('ReplayPlayer', () => {
     let resets = 0;
     const states: number[] = [];
     const m = manualScheduler();
-    const p = new ReplayPlayer(rec.events, { onEvent: (e) => seen.push(e.type), onReset: () => { resets++; seen.length = 0; }, onState: (s) => states.push(s.index) }, m.sched);
+    const p = new ReplayPlayer(
+      rec.events,
+      {
+        onEvent: (e) => seen.push(e.type),
+        onReset: () => {
+          resets++;
+          seen.length = 0;
+        },
+        onState: (s) => states.push(s.index),
+      },
+      m.sched,
+    );
     p.play();
     expect(p.playing).toBe(true);
     m.tick();

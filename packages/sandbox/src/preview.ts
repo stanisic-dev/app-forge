@@ -105,7 +105,8 @@ export function buildPreview(fs: VirtualFS, entry = 'index.html'): PreviewResult
   html = html.replace(/<base\b[^>]*>/gi, '').replace(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh[^>]*>/gi, '');
   const head = `<meta http-equiv="Content-Security-Policy" content="${PREVIEW_CSP}">\n<script>${BOOTSTRAP}</script>`;
   if (/<head\b[^>]*>/i.test(html)) html = html.replace(/<head\b[^>]*>/i, (m) => `${m}\n${head}`);
-  else if (/<html\b[^>]*>/i.test(html)) html = html.replace(/<html\b[^>]*>/i, (m) => `${m}<head>${head}</head>`);
+  else if (/<html\b[^>]*>/i.test(html))
+    html = html.replace(/<html\b[^>]*>/i, (m) => `${m}<head>${head}</head>`);
   else html = `<!doctype html><html><head>${head}</head><body>${html}</body></html>`;
   return { html, csp: PREVIEW_CSP, dropped };
 }
@@ -114,5 +115,7 @@ export function buildPreview(fs: VirtualFS, entry = 'index.html'): PreviewResult
 export function isPreviewMessage(data: unknown): data is PreviewMessage {
   if (typeof data !== 'object' || data === null) return false;
   const d = data as Record<string, unknown>;
-  return d.type === BRIDGE_TYPE && typeof d.text === 'string' && ['log', 'warn', 'error'].includes(String(d.level));
+  return (
+    d.type === BRIDGE_TYPE && typeof d.text === 'string' && ['log', 'warn', 'error'].includes(String(d.level))
+  );
 }

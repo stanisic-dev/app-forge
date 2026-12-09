@@ -1,11 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { PREVIEW_CSP, PREVIEW_SANDBOX, VirtualFS, buildPreview, isPreviewMessage, findRefs, resolveLocal } from '../src/index.js';
+import {
+  PREVIEW_CSP,
+  PREVIEW_SANDBOX,
+  VirtualFS,
+  buildPreview,
+  isPreviewMessage,
+  findRefs,
+  resolveLocal,
+} from '../src/index.js';
 
 describe('preview policy', () => {
   it('never grants same-origin and blocks network, frames, forms and base', () => {
     expect(PREVIEW_SANDBOX.split(/\s+/)).toEqual(['allow-scripts', 'allow-forms']);
     expect(PREVIEW_SANDBOX).not.toMatch(/same-origin|modals|popups|top-navigation/);
-    for (const d of ["default-src 'none'", "connect-src 'none'", "frame-src 'none'", "form-action 'none'", "base-uri 'none'"]) {
+    for (const d of [
+      "default-src 'none'",
+      "connect-src 'none'",
+      "frame-src 'none'",
+      "form-action 'none'",
+      "base-uri 'none'",
+    ]) {
       expect(PREVIEW_CSP).toContain(d);
     }
     expect(PREVIEW_CSP).not.toMatch(/https?:|\*/);
@@ -39,8 +53,12 @@ describe('buildPreview', () => {
   });
 
   it('wraps fragments and documents without head', () => {
-    expect(buildPreview(new VirtualFS({ 'index.html': '<p>x</p>' })).html).toMatch(/^<!doctype html><html><head><meta http-equiv/);
-    expect(buildPreview(new VirtualFS({ 'index.html': '<html><body>x</body></html>' })).html).toMatch(/<html><head><meta/);
+    expect(buildPreview(new VirtualFS({ 'index.html': '<p>x</p>' })).html).toMatch(
+      /^<!doctype html><html><head><meta http-equiv/,
+    );
+    expect(buildPreview(new VirtualFS({ 'index.html': '<html><body>x</body></html>' })).html).toMatch(
+      /<html><head><meta/,
+    );
   });
 
   it('shows a waiting page with the same CSP when the entry is missing', () => {
@@ -52,8 +70,13 @@ describe('buildPreview', () => {
 
 describe('helpers', () => {
   it('finds refs with any quoting and resolves relative paths', () => {
-    const refs = findRefs(`<link href=a.css rel='stylesheet'><link rel="icon" href="i.png"><script type=module src='b.js'></script>`);
-    expect(refs.map((r) => `${r.kind}:${r.url}:${r.type ?? ''}`)).toEqual(['style:a.css:', 'script:b.js:module']);
+    const refs = findRefs(
+      `<link href=a.css rel='stylesheet'><link rel="icon" href="i.png"><script type=module src='b.js'></script>`,
+    );
+    expect(refs.map((r) => `${r.kind}:${r.url}:${r.type ?? ''}`)).toEqual([
+      'style:a.css:',
+      'script:b.js:module',
+    ]);
     expect(resolveLocal('pages/x.html', '../js/a.js?v=1')).toBe('js/a.js');
     expect(resolveLocal('x.html', '/css/a.css')).toBe('css/a.css');
   });

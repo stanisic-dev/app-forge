@@ -15,5 +15,13 @@ export async function makeRecording(): Promise<Recording> {
   const session = new Session({ provider });
   await session.send('A page');
   const events: AgentEvent[] = session.events;
-  return { format: 'app-forge.recording', version: 1, title: 't', model: 'mock-1', recordedAt: '2026-01-01T00:00:00Z', prompts: ['A page'], events };
+  return {
+    format: 'app-forge.recording',
+    version: 1,
+    title: 't',
+    model: 'mock-1',
+    recordedAt: '2026-01-01T00:00:00Z',
+    prompts: ['A page'],
+    events,
+  };
 }

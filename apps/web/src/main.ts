@@ -1,7 +1,23 @@
 import './styles.css';
 import { Session, type AgentEvent, type Recording } from '@app-forge/agent';
-import { AnthropicProvider, MemoryKey, MockProvider, OpenAIProvider, type Price, type Provider } from '@app-forge/llm';
-import { PREVIEW_CSP, PREVIEW_SANDBOX, VirtualFS, buildPreview, isPreviewMessage, parsePatch, renderDiffHtml, escapeHtml } from '@app-forge/sandbox';
+import {
+  AnthropicProvider,
+  MemoryKey,
+  MockProvider,
+  OpenAIProvider,
+  type Price,
+  type Provider,
+} from '@app-forge/llm';
+import {
+  PREVIEW_CSP,
+  PREVIEW_SANDBOX,
+  VirtualFS,
+  buildPreview,
+  isPreviewMessage,
+  parsePatch,
+  renderDiffHtml,
+  escapeHtml,
+} from '@app-forge/sandbox';
 import type { EditorView } from '@codemirror/view';
 import { fileTree, initialState, reduce, snapshot, type LogEntry, type UiState } from './lib/store.js';
 import { MAX_GAP_MS, ReplayPlayer, parseRecording } from './lib/replay.js';
@@ -32,7 +48,13 @@ let previewTimer: ReturnType<typeof setTimeout> | null = null;
 let reloads = 0;
 let consoleLines: { level: string; text: string }[] = [];
 let stopDictation: (() => void) | null = null;
-let byok: { provider: 'anthropic' | 'openai'; model: string; baseUrl: string; key: MemoryKey; price: Price } | null = null;
+let byok: {
+  provider: 'anthropic' | 'openai';
+  model: string;
+  baseUrl: string;
+  key: MemoryKey;
+  price: Price;
+} | null = null;
 
 // ---------- skeleton ----------
 $('#app').innerHTML = `
@@ -156,7 +178,11 @@ function apply(e: AgentEvent) {
   state = reduce(state, e, price());
   if (e.type === 'file_diff' && follow) selected = e.content === null ? selected : e.path;
   if (e.type === 'check_result') {
-    for (const p of e.problems) consoleLines.push({ level: p.severity === 'error' ? 'error' : 'warn', text: `check: ${p.file}${p.line ? `:${p.line}` : ''} ${p.message}` });
+    for (const p of e.problems)
+      consoleLines.push({
+        level: p.severity === 'error' ? 'error' : 'warn',
+        text: `check: ${p.file}${p.line ? `:${p.line}` : ''} ${p.message}`,
+      });
   }
   render();
 }
@@ -186,8 +212,10 @@ function render() {
   const st = $('#status');
   st.className = `pill status s-${state.status}`;
   st.innerHTML = `${icon}<span>${label}</span>`;
-  $('#tok').textContent = `${formatTokens(state.usage.inputTokens)} / ${formatTokens(state.usage.outputTokens)}`;
-  $('#cost').textContent = mode === 'byok' ? formatUsd(state.costUsd) : mode === 'demo' ? '$0 (mock)' : 'recorded';
+  $('#tok').textContent =
+    `${formatTokens(state.usage.inputTokens)} / ${formatTokens(state.usage.outputTokens)}`;
+  $('#cost').textContent =
+    mode === 'byok' ? formatUsd(state.costUsd) : mode === 'demo' ? '$0 (mock)' : 'recorded';
   $('#iter').textContent = state.maxIterations ? `iter ${state.iteration}/${state.maxIterations}` : 'iter –';
   renderControls();
   renderPlan();
@@ -204,7 +232,8 @@ function renderControls() {
   $<HTMLButtonElement>('#stop').disabled = !running;
   const send = $<HTMLButtonElement>('#send');
   send.disabled = !live || (mode === 'byok' && !byok);
-  $('#send-label').textContent = live && state.status === 'running' ? 'Interrupt & send' : state.runs.length ? 'Send' : 'Build';
+  $('#send-label').textContent =
+    live && state.status === 'running' ? 'Interrupt & send' : state.runs.length ? 'Send' : 'Build';
   promptBox.disabled = !live;
   $('#player').hidden = live;
   const hint = $('#hint');
@@ -260,7 +289,11 @@ function renderLog() {
     li.className = `log-${l.kind}${l.ok === false ? ' bad' : l.ok ? ' good' : ''}`;
     const detail =
       l.kind === 'file' && l.patch
-        ? `<details><summary>${escapeHtml(l.detail ?? '')}</summary>${renderDiffHtml(parsePatch(l.patch).slice(0, 2).map((h) => ({ ...h, lines: h.lines.slice(0, 18) })))}</details>`
+        ? `<details><summary>${escapeHtml(l.detail ?? '')}</summary>${renderDiffHtml(
+            parsePatch(l.patch)
+              .slice(0, 2)
+              .map((h) => ({ ...h, lines: h.lines.slice(0, 18) })),
+          )}</details>`
         : l.detail
           ? `<p>${escapeHtml(l.detail)}</p>`
           : '';
@@ -287,7 +320,9 @@ function renderTree() {
   el.innerHTML = items
     .map(({ path, name, depth, file }) => {
       const deleted = file.content === null;
-      const badge = deleted ? '<span class="badge del">deleted</span>' : `<span class="badge add">+${file.added}</span>${file.removed ? `<span class="badge del">−${file.removed}</span>` : ''}`;
+      const badge = deleted
+        ? '<span class="badge del">deleted</span>'
+        : `<span class="badge add">+${file.added}</span>${file.removed ? `<span class="badge del">−${file.removed}</span>` : ''}`;
       const fresh = file.lastSeq === state.lastSeq ? ' fresh' : '';
       return `<li><button type="button" data-path="${escapeHtml(path)}" class="${path === selected ? 'on' : ''}${deleted ? ' gone' : ''}${fresh}" style="--depth:${depth}">${fileIcon(path)}<span class="name">${depth ? `<span class="dir">${escapeHtml(path.split('/').slice(0, -1).join('/'))}/</span>` : ''}${escapeHtml(name)}</span>${badge}</button></li>`;
     })
@@ -317,10 +352,17 @@ function renderEditor() {
     return;
   }
   $('#path').textContent = file.path;
-  $('#stats').innerHTML = `<span class="badge add">+${file.added}</span><span class="badge del">−${file.removed}</span><span class="muted">${file.before === null ? 'new file' : `change ${file.changes}`}</span>`;
+  $('#stats').innerHTML =
+    `<span class="badge add">+${file.added}</span><span class="badge del">−${file.removed}</span><span class="muted">${file.before === null ? 'new file' : `change ${file.changes}`}</span>`;
   host.innerHTML = '';
   // A brand-new file has nothing to compare with: show it as code with the "new file" badge.
-  editor = mountEditor(host, file.path, file.content, file.before, file.before === null ? 'code' : editorMode);
+  editor = mountEditor(
+    host,
+    file.path,
+    file.content,
+    file.before,
+    file.before === null ? 'code' : editorMode,
+  );
 }
 
 function schedulePreview() {
@@ -346,12 +388,15 @@ function buildFrame() {
 
 function renderConsole() {
   const list = $('#console-list');
-  list.innerHTML = consoleLines
-    .slice(-80)
-    .map((l) => `<li class="c-${l.level}">${escapeHtml(l.text)}</li>`)
-    .join('') || '<li class="muted">No output.</li>';
+  list.innerHTML =
+    consoleLines
+      .slice(-80)
+      .map((l) => `<li class="c-${l.level}">${escapeHtml(l.text)}</li>`)
+      .join('') || '<li class="muted">No output.</li>';
   const errors = consoleLines.filter((l) => l.level === 'error').length;
-  $('#console-count').textContent = consoleLines.length ? `${consoleLines.length}${errors ? ` · ${errors} errors` : ''}` : '';
+  $('#console-count').textContent = consoleLines.length
+    ? `${consoleLines.length}${errors ? ` · ${errors} errors` : ''}`
+    : '';
 }
 
 window.addEventListener('message', (e) => {
@@ -381,7 +426,9 @@ async function switchMode(next: Mode) {
   if (session) await session.stop();
   session = null;
   mode = next;
-  document.querySelectorAll<HTMLButtonElement>('.modes button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === next)));
+  document
+    .querySelectorAll<HTMLButtonElement>('.modes button')
+    .forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === next)));
   document.body.dataset.mode = next;
   resetView();
   if (next === 'replay') {
@@ -404,7 +451,8 @@ async function switchMode(next: Mode) {
         const realGap = next && prev ? next.at - prev.at : 0;
         const thinking = $('#thinking');
         thinking.hidden = !(s.playing && realGap > MAX_GAP_MS);
-        (thinking.lastElementChild as HTMLElement).textContent = `Model is writing… (real wait ${(realGap / 1000).toFixed(1)} s, shortened)`;
+        (thinking.lastElementChild as HTMLElement).textContent =
+          `Model is writing… (real wait ${(realGap / 1000).toFixed(1)} s, shortened)`;
         renderControls();
       },
     });
@@ -415,7 +463,10 @@ async function switchMode(next: Mode) {
     setBanner(
       `${icons.demo}<span><b>Demo.</b> The real agent loop with a scripted mock model (replies rebuilt from the recording). Stop and interrupt are real; your text does not change the scripted replies. Use <b>Your key</b> for a real model.</span>`,
     );
-    session = new Session({ provider: new MockProvider({ turns: turnsFromRecording(rec), delayMs: 1400, model: 'mock (scripted)' }), actionDelayMs: 650 });
+    session = new Session({
+      provider: new MockProvider({ turns: turnsFromRecording(rec), delayMs: 1400, model: 'mock (scripted)' }),
+      actionDelayMs: 650,
+    });
     session.subscribe(apply);
     promptBox.value = rec.prompts[0] ?? '';
   } else {
@@ -466,7 +517,16 @@ function openKeyModal() {
     <p class="fine">${icons.shield} Kept in memory only (never localStorage, never a server of ours). Sent only to <b class="mono" id="k-host">api.anthropic.com</b>. The prices are yours to set; they only drive the cost meter.</p>
     <p class="form-error" id="k-err" role="alert"></p>`;
   let provider: 'anthropic' | 'openai' = 'anthropic';
-  const host = () => (provider === 'anthropic' ? 'api.anthropic.com' : (() => { try { return new URL(form.querySelector<HTMLInputElement>('#k-base')!.value).host; } catch { return '(invalid URL)'; } })());
+  const host = () =>
+    provider === 'anthropic'
+      ? 'api.anthropic.com'
+      : (() => {
+          try {
+            return new URL(form.querySelector<HTMLInputElement>('#k-base')!.value).host;
+          } catch {
+            return '(invalid URL)';
+          }
+        })();
   form.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) =>
     b.addEventListener('click', () => {
       provider = b.dataset.p as typeof provider;
@@ -475,11 +535,14 @@ function openKeyModal() {
         x.setAttribute('aria-checked', String(x === b));
       });
       form.querySelector<HTMLElement>('.k-base')!.hidden = provider !== 'openai';
-      form.querySelector<HTMLInputElement>('#k-model')!.value = provider === 'anthropic' ? 'claude-sonnet-5-5' : 'gpt-4.1';
+      form.querySelector<HTMLInputElement>('#k-model')!.value =
+        provider === 'anthropic' ? 'claude-sonnet-5-5' : 'gpt-4.1';
       form.querySelector('#k-host')!.textContent = host();
     }),
   );
-  form.querySelector('#k-base')?.addEventListener('input', () => (form.querySelector('#k-host')!.textContent = host()));
+  form
+    .querySelector('#k-base')
+    ?.addEventListener('input', () => (form.querySelector('#k-host')!.textContent = host()));
   openModal({
     title: 'Use your own key',
     icon: icons.key,
@@ -507,7 +570,10 @@ function openKeyModal() {
             model,
             baseUrl,
             key: new MemoryKey(key.value),
-            price: { input: Number(form.querySelector<HTMLInputElement>('#k-in')!.value) || 0, output: Number(form.querySelector<HTMLInputElement>('#k-out')!.value) || 0 },
+            price: {
+              input: Number(form.querySelector<HTMLInputElement>('#k-in')!.value) || 0,
+              output: Number(form.querySelector<HTMLInputElement>('#k-out')!.value) || 0,
+            },
           };
           key.value = '';
           toast(`Connected: ${byok.provider} · ${byok.model}`, 'ok');
@@ -520,9 +586,14 @@ function openKeyModal() {
 }
 
 // ---------- controls ----------
-document.querySelectorAll<HTMLButtonElement>('.modes button').forEach((b) =>
-  b.addEventListener('click', () => void switchMode(b.dataset.mode as Mode).catch((err: Error) => toast(err.message, 'warn'))),
-);
+document
+  .querySelectorAll<HTMLButtonElement>('.modes button')
+  .forEach((b) =>
+    b.addEventListener(
+      'click',
+      () => void switchMode(b.dataset.mode as Mode).catch((err: Error) => toast(err.message, 'warn')),
+    ),
+  );
 
 async function send() {
   const text = promptBox.value.trim();
@@ -535,7 +606,8 @@ async function send() {
   promptBox.value = '';
   if (wasRunning) toast('Stopping the current run and sending your new instruction', 'info');
   const result = await session.send(text);
-  if (result.reason === 'error' && mode === 'demo') toast('The demo script has no more replies. Switch modes to start over, or use your own key.', 'warn');
+  if (result.reason === 'error' && mode === 'demo')
+    toast('The demo script has no more replies. Switch modes to start over, or use your own key.', 'warn');
 }
 
 $('#send').addEventListener('click', () => void send());
@@ -551,7 +623,9 @@ $('#stop').addEventListener('click', () => {
 });
 $('#play').addEventListener('click', () => (player?.playing ? player.pause() : player?.play()));
 $('#step').addEventListener('click', () => player?.step());
-$<HTMLInputElement>('#scrub').addEventListener('input', (e) => player?.seek(Number((e.target as HTMLInputElement).value)));
+$<HTMLInputElement>('#scrub').addEventListener('input', (e) =>
+  player?.seek(Number((e.target as HTMLInputElement).value)),
+);
 document.querySelectorAll<HTMLButtonElement>('.speed button').forEach((b) =>
   b.addEventListener('click', () => {
     if (player) player.speed = Number(b.dataset.speed);
@@ -585,9 +659,13 @@ $('#rebuild').addEventListener('click', () => {
 
 function showPane(p: string) {
   document.body.dataset.pane = p;
-  document.querySelectorAll<HTMLButtonElement>('.pane-tabs button').forEach((x) => x.classList.toggle('on', x.dataset.pane === p));
+  document
+    .querySelectorAll<HTMLButtonElement>('.pane-tabs button')
+    .forEach((x) => x.classList.toggle('on', x.dataset.pane === p));
 }
-document.querySelectorAll<HTMLButtonElement>('.pane-tabs button').forEach((b) => b.addEventListener('click', () => showPane(b.dataset.pane ?? 'agent')));
+document
+  .querySelectorAll<HTMLButtonElement>('.pane-tabs button')
+  .forEach((b) => b.addEventListener('click', () => showPane(b.dataset.pane ?? 'agent')));
 showPane('agent');
 
 const mic = $<HTMLButtonElement>('#mic');
@@ -625,6 +703,6 @@ mic.addEventListener('click', () => {
   },
 };
 
-void switchMode(new URLSearchParams(location.search).get('mode') === 'demo' ? 'demo' : 'replay').catch((err: Error) =>
-  setBanner(`${icons.warn}<span>${escapeHtml(err.message)}</span>`, 'warn'),
+void switchMode(new URLSearchParams(location.search).get('mode') === 'demo' ? 'demo' : 'replay').catch(
+  (err: Error) => setBanner(`${icons.warn}<span>${escapeHtml(err.message)}</span>`, 'warn'),
 );

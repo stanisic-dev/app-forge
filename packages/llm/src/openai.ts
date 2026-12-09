@@ -57,7 +57,8 @@ export class OpenAIProvider implements Provider {
         inputTokens: json.usage?.prompt_tokens ?? 0,
         outputTokens: json.usage?.completion_tokens ?? 0,
       },
-      stopReason: choice.finish_reason === 'stop' ? 'end' : choice.finish_reason === 'length' ? 'length' : 'other',
+      stopReason:
+        choice.finish_reason === 'stop' ? 'end' : choice.finish_reason === 'length' ? 'length' : 'other',
     };
   }
 }
