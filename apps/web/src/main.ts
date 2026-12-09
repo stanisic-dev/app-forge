@@ -233,6 +233,7 @@ function renderControls() {
   if (mode === 'replay') hint.textContent = 'Replaying a recorded real session';
   else if (mode === 'demo') hint.textContent = 'Scripted mock model · real agent loop';
   else hint.textContent = byok ? `${byok.provider} · ${byok.model}` : 'Connect a key first';
+  hint.title = hint.textContent;
 }
 
 function renderPlan() {
