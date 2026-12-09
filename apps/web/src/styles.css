@@ -913,6 +913,10 @@ textarea {
   background: #fff;
   transition: width 0.3s ease;
 }
+.frame-wrap iframe.waiting {
+  background: transparent;
+  border-style: dashed;
+}
 .frame-wrap.phone iframe {
   width: 390px;
   max-width: 100%;
@@ -1199,4 +1203,8 @@ textarea {
     animation: none !important;
     transition: none !important;
   }
+}
+
+[hidden] {
+  display: none !important;
 }

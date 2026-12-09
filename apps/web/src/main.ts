@@ -367,7 +367,9 @@ function schedulePreview() {
 function buildFrame() {
   previewTimer = null;
   previewVersion = state.fileVersion;
-  const result = buildPreview(new VirtualFS(snapshot(state)));
+  const files = snapshot(state);
+  const result = buildPreview(new VirtualFS(files));
+  frame.classList.toggle('waiting', !('index.html' in files));
   frame.srcdoc = result.html;
   if (state.fileVersion > 0) {
     reloads++;
@@ -507,7 +509,7 @@ function openKeyModal() {
     <label class="k-base" hidden>Base URL <input id="k-base" autocomplete="off" spellcheck="false" value="https://api.openai.com/v1" /></label>
     <label>API key <input id="k-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key" /></label>
     <div class="row2"><label>Input $ / 1M tokens <input id="k-in" inputmode="decimal" value="3" /></label><label>Output $ / 1M tokens <input id="k-out" inputmode="decimal" value="15" /></label></div>
-    <p class="fine">${icons.shield} Kept in memory only (never localStorage, never a server of ours). Sent only to <b class="mono" id="k-host">api.anthropic.com</b>. The prices are yours to set; they only drive the cost meter.</p>
+    <p class="fine">${icons.shield}<span>Kept in memory only (never localStorage, never a server of ours). Sent only to <b class="mono" id="k-host">api.anthropic.com</b>. The prices are yours to set; they only drive the cost meter.</span></p>
     <p class="form-error" id="k-err" role="alert"></p>`;
   let provider: 'anthropic' | 'openai' = 'anthropic';
   const host = () =>
