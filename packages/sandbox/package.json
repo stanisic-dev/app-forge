@@ -5,8 +5,15 @@
   "description": "Virtual file system, line diffs, static checks and a CSP-locked iframe preview builder for app-forge. Optional Node mode with esbuild.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts"
   },
   "license": "MIT",
-  "author": "Stanišić (stanisic-dev)"
+  "author": "Stanišić (stanisic-dev)",
+  "dependencies": {
+    "acorn": "^8.14.0"
+  },
+  "optionalDependencies": {
+    "esbuild": "^0.25.0"
+  }
 }
