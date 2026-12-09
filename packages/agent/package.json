@@ -8,9 +8,9 @@
     ".": "./src/index.ts"
   },
   "license": "MIT",
-  "author": "Stanišić (stanisic-dev)",
+  "author": "Stani\u0161i\u0107 (stanisic-dev)",
   "dependencies": {
-    "@app-forge/llm": "0.1.0",
-    "@app-forge/sandbox": "0.1.0"
+    "@app-forge/llm": "1.0.0",
+    "@app-forge/sandbox": "1.0.0"
   }
 }

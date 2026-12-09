@@ -8,8 +8,8 @@
     "start": "tsx src/main.ts"
   },
   "dependencies": {
-    "@app-forge/llm": "0.1.0"
+    "@app-forge/llm": "1.0.0"
   },
   "license": "MIT",
-  "author": "Stanišić (stanisic-dev)"
+  "author": "Stani\u0161i\u0107 (stanisic-dev)"
 }
