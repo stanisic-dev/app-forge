@@ -3,7 +3,8 @@ import { PREVIEW_CSP, PREVIEW_SANDBOX, VirtualFS, buildPreview, isPreviewMessage
 
 describe('preview policy', () => {
   it('never grants same-origin and blocks network, frames, forms and base', () => {
-    expect(PREVIEW_SANDBOX.split(/\s+/)).toEqual(['allow-scripts']);
+    expect(PREVIEW_SANDBOX.split(/\s+/)).toEqual(['allow-scripts', 'allow-forms']);
+    expect(PREVIEW_SANDBOX).not.toMatch(/same-origin|modals|popups|top-navigation/);
     for (const d of ["default-src 'none'", "connect-src 'none'", "frame-src 'none'", "form-action 'none'", "base-uri 'none'"]) {
       expect(PREVIEW_CSP).toContain(d);
     }

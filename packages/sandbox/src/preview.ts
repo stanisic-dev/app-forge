@@ -21,10 +21,12 @@ export const PREVIEW_CSP = [
 ].join('; ');
 
 /**
- * Tokens for the iframe `sandbox` attribute. Only scripts. Never `allow-same-origin`:
- * with it, generated code could reach the host page, its storage and the in-memory key.
+ * Tokens for the iframe `sandbox` attribute. Scripts, plus forms so that `submit` events
+ * fire (the CSP `form-action 'none'` still stops any real submission). Never
+ * `allow-same-origin`: with it, generated code could reach the host page, its storage
+ * and the in-memory key. Never `allow-modals`, `allow-popups` or `allow-top-navigation`.
  */
-export const PREVIEW_SANDBOX = 'allow-scripts';
+export const PREVIEW_SANDBOX = 'allow-scripts allow-forms';
 
 /** Message type the preview uses to report console output and errors to the host. */
 export const BRIDGE_TYPE = 'app-forge:preview';
