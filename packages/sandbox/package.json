@@ -1,6 +1,6 @@
 {
   "name": "@app-forge/sandbox",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Virtual file system, line diffs, static checks and a CSP-locked iframe preview builder for app-forge. Optional Node mode with esbuild.",
   "type": "module",

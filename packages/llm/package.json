@@ -1,6 +1,6 @@
 {
   "name": "@app-forge/llm",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Provider interface for app-forge: Anthropic and OpenAI-compatible adapters (bring your own key, memory only) and a deterministic mock.",
   "type": "module",

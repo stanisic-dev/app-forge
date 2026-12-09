@@ -1,6 +1,6 @@
 {
   "name": "app-forge",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Describe an app by voice or text; an agent plans it, writes the files, runs checks and shows a live sandboxed preview. Interruptible at every step.",
   "type": "module",
