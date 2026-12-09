@@ -1,0 +1,8 @@
+# Default owner for everything
+*                       @stanisic-dev
+
+# Security-sensitive areas get an explicit owner line so reviews are never skipped
+/packages/sandbox/      @stanisic-dev
+/packages/llm/          @stanisic-dev
+/apps/server/           @stanisic-dev
+/e2e/sandbox.spec.ts    @stanisic-dev

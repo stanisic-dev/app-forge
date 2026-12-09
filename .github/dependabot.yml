@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      codemirror: { patterns: ['@codemirror/*', '@lezer/*'] }
+      tooling:
+        { patterns: ['eslint*', '@eslint/*', 'typescript*', 'prettier', 'vitest', '@vitest/*', 'vite'] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

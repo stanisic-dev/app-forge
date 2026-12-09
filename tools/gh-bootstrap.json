@@ -1,0 +1,332 @@
+{
+  "repo": "stanisic-dev/app-forge",
+  "labels": [
+    {
+      "name": "bug",
+      "color": "d73a4a",
+      "description": "Something does not work"
+    },
+    {
+      "name": "enhancement",
+      "color": "a2eeef",
+      "description": "New feature or improvement"
+    },
+    {
+      "name": "triage",
+      "color": "ededed",
+      "description": "Needs a first look"
+    },
+    {
+      "name": "area:agent",
+      "color": "5319e7",
+      "description": "packages/agent"
+    },
+    {
+      "name": "area:llm",
+      "color": "5319e7",
+      "description": "packages/llm"
+    },
+    {
+      "name": "area:sandbox",
+      "color": "5319e7",
+      "description": "packages/sandbox"
+    },
+    {
+      "name": "area:web",
+      "color": "5319e7",
+      "description": "apps/web"
+    },
+    {
+      "name": "area:server",
+      "color": "5319e7",
+      "description": "apps/server"
+    },
+    {
+      "name": "area:docs",
+      "color": "0075ca",
+      "description": "Documentation and ADRs"
+    },
+    {
+      "name": "area:ci",
+      "color": "0e8a16",
+      "description": "CI, release, Docker"
+    },
+    {
+      "name": "security",
+      "color": "b60205",
+      "description": "Sandbox, keys, CSP"
+    },
+    {
+      "name": "good first issue",
+      "color": "7057ff",
+      "description": "Small and well described"
+    }
+  ],
+  "milestones": [
+    {
+      "title": "M1 Foundations",
+      "description": "Monorepo, provider layer and sandbox primitives",
+      "state": "closed"
+    },
+    {
+      "title": "M2 Agent loop",
+      "description": "Plan, edit, check, fix with cancellation and events",
+      "state": "closed"
+    },
+    {
+      "title": "M3 Workspace UI",
+      "description": "The web app people actually see",
+      "state": "closed"
+    },
+    {
+      "title": "M4 Demo and quality",
+      "description": "Replay, e2e, CI and release",
+      "state": "closed"
+    },
+    {
+      "title": "M5 Next",
+      "description": "Streaming, patch edits, exports",
+      "state": "open"
+    }
+  ],
+  "issues": [
+    {
+      "title": "Scaffold npm workspaces with shared TS, ESLint and Prettier",
+      "milestone": "M1 Foundations",
+      "labels": ["area:ci"],
+      "state": "closed",
+      "body": "Part of **M1 Foundations**. See docs/milestones.md."
+    },
+    {
+      "title": "Provider interface with Anthropic and OpenAI-compatible adapters",
+      "milestone": "M1 Foundations",
+      "labels": ["area:llm"],
+      "state": "closed",
+      "body": "Part of **M1 Foundations**. See docs/milestones.md."
+    },
+    {
+      "title": "Deterministic MockProvider for tests and the demo",
+      "milestone": "M1 Foundations",
+      "labels": ["area:llm"],
+      "state": "closed",
+      "body": "Part of **M1 Foundations**. See docs/milestones.md."
+    },
+    {
+      "title": "MemoryKey: keys that cannot be serialised",
+      "milestone": "M1 Foundations",
+      "labels": ["area:llm", "security"],
+      "state": "closed",
+      "body": "Part of **M1 Foundations**. See docs/milestones.md."
+    },
+    {
+      "title": "Virtual file system with path normalisation and limits",
+      "milestone": "M1 Foundations",
+      "labels": ["area:sandbox", "security"],
+      "state": "closed",
+      "body": "Part of **M1 Foundations**. See docs/milestones.md."
+    },
+    {
+      "title": "Myers line diff, unified patches and HTML diff rendering",
+      "milestone": "M1 Foundations",
+      "labels": ["area:sandbox"],
+      "state": "closed",
+      "body": "Part of **M1 Foundations**. See docs/milestones.md."
+    },
+    {
+      "title": "Static checks: JS syntax, references, CSS, forbidden APIs",
+      "milestone": "M1 Foundations",
+      "labels": ["area:sandbox"],
+      "state": "closed",
+      "body": "Part of **M1 Foundations**. See docs/milestones.md."
+    },
+    {
+      "title": "Preview builder with injected CSP and console bridge",
+      "milestone": "M1 Foundations",
+      "labels": ["area:sandbox", "security"],
+      "state": "closed",
+      "body": "Part of **M1 Foundations**. See docs/milestones.md."
+    },
+    {
+      "title": "Text action protocol and parser",
+      "milestone": "M2 Agent loop",
+      "labels": ["area:agent"],
+      "state": "closed",
+      "body": "Part of **M2 Agent loop**. See docs/milestones.md."
+    },
+    {
+      "title": "Versioned event protocol with validation",
+      "milestone": "M2 Agent loop",
+      "labels": ["area:agent"],
+      "state": "closed",
+      "body": "Part of **M2 Agent loop**. See docs/milestones.md."
+    },
+    {
+      "title": "Loop with iteration cap, retries and finish gated on checks",
+      "milestone": "M2 Agent loop",
+      "labels": ["area:agent"],
+      "state": "closed",
+      "body": "Part of **M2 Agent loop**. See docs/milestones.md."
+    },
+    {
+      "title": "AbortSignal cancellation between whole actions",
+      "milestone": "M2 Agent loop",
+      "labels": ["area:agent"],
+      "state": "closed",
+      "body": "Part of **M2 Agent loop**. See docs/milestones.md."
+    },
+    {
+      "title": "Session: interrupt with a new instruction and resume",
+      "milestone": "M2 Agent loop",
+      "labels": ["area:agent"],
+      "state": "closed",
+      "body": "Part of **M2 Agent loop**. See docs/milestones.md."
+    },
+    {
+      "title": "Plan timeline and activity log",
+      "milestone": "M3 Workspace UI",
+      "labels": ["area:web"],
+      "state": "closed",
+      "body": "Part of **M3 Workspace UI**. See docs/milestones.md."
+    },
+    {
+      "title": "File tree and CodeMirror diff/code views",
+      "milestone": "M3 Workspace UI",
+      "labels": ["area:web"],
+      "state": "closed",
+      "body": "Part of **M3 Workspace UI**. See docs/milestones.md."
+    },
+    {
+      "title": "Live sandboxed preview with reload indicator and console",
+      "milestone": "M3 Workspace UI",
+      "labels": ["area:web", "security"],
+      "state": "closed",
+      "body": "Part of **M3 Workspace UI**. See docs/milestones.md."
+    },
+    {
+      "title": "Stop button and interrupt-and-send",
+      "milestone": "M3 Workspace UI",
+      "labels": ["area:web"],
+      "state": "closed",
+      "body": "Part of **M3 Workspace UI**. See docs/milestones.md."
+    },
+    {
+      "title": "Voice input with the Web Speech API",
+      "milestone": "M3 Workspace UI",
+      "labels": ["area:web"],
+      "state": "closed",
+      "body": "Part of **M3 Workspace UI**. See docs/milestones.md."
+    },
+    {
+      "title": "Token and cost meter; dark and light themes; phone layout",
+      "milestone": "M3 Workspace UI",
+      "labels": ["area:web"],
+      "state": "closed",
+      "body": "Part of **M3 Workspace UI**. See docs/milestones.md."
+    },
+    {
+      "title": "BYOK dialog: key in memory only, host shown",
+      "milestone": "M3 Workspace UI",
+      "labels": ["area:web", "security"],
+      "state": "closed",
+      "body": "Part of **M3 Workspace UI**. See docs/milestones.md."
+    },
+    {
+      "title": "Record a real session with a stop and a resume",
+      "milestone": "M4 Demo and quality",
+      "labels": ["area:agent"],
+      "state": "closed",
+      "body": "Part of **M4 Demo and quality**. See docs/milestones.md."
+    },
+    {
+      "title": "Replay player with pause, step, scrub and speed",
+      "milestone": "M4 Demo and quality",
+      "labels": ["area:web"],
+      "state": "closed",
+      "body": "Part of **M4 Demo and quality**. See docs/milestones.md."
+    },
+    {
+      "title": "Demo mode driving the real loop from the recording",
+      "milestone": "M4 Demo and quality",
+      "labels": ["area:web"],
+      "state": "closed",
+      "body": "Part of **M4 Demo and quality**. See docs/milestones.md."
+    },
+    {
+      "title": "Playwright suites incl. sandbox escape probes",
+      "milestone": "M4 Demo and quality",
+      "labels": ["area:ci", "security"],
+      "state": "closed",
+      "body": "Part of **M4 Demo and quality**. See docs/milestones.md."
+    },
+    {
+      "title": "Fix: generated forms ignored submit in the sandbox",
+      "milestone": "M4 Demo and quality",
+      "labels": ["bug", "area:sandbox"],
+      "state": "closed",
+      "body": "Part of **M4 Demo and quality**. See docs/milestones.md."
+    },
+    {
+      "title": "CI matrix, Pages deploy, tag-driven releases, Docker",
+      "milestone": "M4 Demo and quality",
+      "labels": ["area:ci"],
+      "state": "closed",
+      "body": "Part of **M4 Demo and quality**. See docs/milestones.md."
+    },
+    {
+      "title": "Optional server-side key proxy, off by default",
+      "milestone": "M4 Demo and quality",
+      "labels": ["area:server", "security"],
+      "state": "closed",
+      "body": "Part of **M4 Demo and quality**. See docs/milestones.md."
+    },
+    {
+      "title": "Architecture doc and ADRs",
+      "milestone": "M4 Demo and quality",
+      "labels": ["area:docs"],
+      "state": "closed",
+      "body": "Part of **M4 Demo and quality**. See docs/milestones.md."
+    },
+    {
+      "title": "Stream replies so diffs appear while a file is being written",
+      "milestone": "M5 Next",
+      "labels": ["area:llm", "area:agent", "enhancement"],
+      "state": "open",
+      "body": "Part of **M5 Next**. See docs/milestones.md."
+    },
+    {
+      "title": "Search/replace edits for long files",
+      "milestone": "M5 Next",
+      "labels": ["area:agent", "enhancement"],
+      "state": "open",
+      "body": "Part of **M5 Next**. See docs/milestones.md."
+    },
+    {
+      "title": "Export the project as a zip",
+      "milestone": "M5 Next",
+      "labels": ["area:web", "enhancement", "good first issue"],
+      "state": "open",
+      "body": "Part of **M5 Next**. See docs/milestones.md."
+    },
+    {
+      "title": "Undo to any earlier event",
+      "milestone": "M5 Next",
+      "labels": ["area:web", "enhancement"],
+      "state": "open",
+      "body": "Part of **M5 Next**. See docs/milestones.md."
+    },
+    {
+      "title": "Headless runtime check that feeds console errors back to the model",
+      "milestone": "M5 Next",
+      "labels": ["area:sandbox", "enhancement"],
+      "state": "open",
+      "body": "Part of **M5 Next**. See docs/milestones.md."
+    },
+    {
+      "title": "Record a BYOK session in the browser and download it as a replay",
+      "milestone": "M5 Next",
+      "labels": ["area:web", "enhancement"],
+      "state": "open",
+      "body": "Part of **M5 Next**. See docs/milestones.md."
+    }
+  ]
+}
