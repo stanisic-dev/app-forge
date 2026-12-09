@@ -122,7 +122,7 @@ the event stream of a real run. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE
 
 ## Tests
 
-- **Unit and integration (Vitest, 89 tests, ~98% line coverage):** the agent loop with `MockProvider` —
+- **Unit and integration (Vitest, 88 tests, ~98% line coverage):** the agent loop with `MockProvider` —
   cancellation mid-edit, cancellation during a model call, recovery after a failing check, finish rejected while
   checks fail, the iteration cap, retries, interrupt-and-resume through `Session`; adapter request shapes and
   error mapping; Myers diff checked against an LCS on 300 random cases; preview escaping and policy; the UI

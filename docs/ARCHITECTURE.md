@@ -53,13 +53,13 @@ flowchart LR
 
 ## Packages
 
-| Package | Responsibility | Depends on |
-| --- | --- | --- |
-| `packages/llm` | `Provider` interface; Anthropic, OpenAI-compatible, proxy and mock adapters; `MemoryKey`; pricing | – |
+| Package            | Responsibility                                                                                                          | Depends on                |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `packages/llm`     | `Provider` interface; Anthropic, OpenAI-compatible, proxy and mock adapters; `MemoryKey`; pricing                       | –                         |
 | `packages/sandbox` | `VirtualFS`, Myers line diff and unified patches, static checks, preview builder and policy, optional Node/esbuild mode | acorn, esbuild (optional) |
-| `packages/agent` | The loop, the text action protocol, the event protocol, `Session` | llm, sandbox |
-| `apps/web` | Vite + TypeScript UI, CodeMirror diff, replay player, voice input | all packages |
-| `apps/server` | Optional proxy that holds a key server-side | llm |
+| `packages/agent`   | The loop, the text action protocol, the event protocol, `Session`                                                       | llm, sandbox              |
+| `apps/web`         | Vite + TypeScript UI, CodeMirror diff, replay player, voice input                                                       | all packages              |
+| `apps/server`      | Optional proxy that holds a key server-side                                                                             | llm                       |
 
 ## Event protocol (v1)
 
