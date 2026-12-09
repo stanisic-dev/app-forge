@@ -102,3 +102,30 @@ describe('turnsFromRecording', () => {
     expect(session.fs.snapshot()).toEqual(snapshot(reduceAll(rec.events)));
   });
 });
+
+describe('createDemoProvider', () => {
+  it('repeats a reply that Stop cut short, then continues the script', async () => {
+    const { createDemoProvider } = await import('../src/lib/mock-script.js');
+    const rec = await makeRecording();
+    const turns = turnsFromRecording(rec);
+    const session = new Session({ provider: createDemoProvider(turns), actionDelayMs: 20 });
+    let stopped = false;
+    session.subscribe((e) => {
+      if (!stopped && e.type === 'file_diff' && e.path === 'index.html') {
+        stopped = true;
+        void session.stop();
+      }
+    });
+    expect((await session.send('A page')).reason).toBe('cancelled');
+    expect(session.fs.list()).toEqual(['index.html']);
+    expect((await session.send('continue')).reason).toBe('finished');
+    expect(session.fs.snapshot()).toEqual(snapshot(reduceAll(rec.events)));
+  });
+
+  it('reports an exhausted script as an error', async () => {
+    const { createDemoProvider } = await import('../src/lib/mock-script.js');
+    const p = createDemoProvider(['<finish>x</finish>']);
+    await p.chat({ messages: [{ role: 'user', content: 'a' }] });
+    await expect(p.chat({ messages: [{ role: 'user', content: 'b' }] })).rejects.toThrow(/no more replies/);
+  });
+});

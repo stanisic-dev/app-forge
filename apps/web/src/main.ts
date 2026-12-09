@@ -1,13 +1,6 @@
 import './styles.css';
 import { Session, type AgentEvent, type Recording } from '@app-forge/agent';
-import {
-  AnthropicProvider,
-  MemoryKey,
-  MockProvider,
-  OpenAIProvider,
-  type Price,
-  type Provider,
-} from '@app-forge/llm';
+import { AnthropicProvider, MemoryKey, OpenAIProvider, type Price, type Provider } from '@app-forge/llm';
 import {
   PREVIEW_CSP,
   PREVIEW_SANDBOX,
@@ -21,7 +14,7 @@ import {
 import type { EditorView } from '@codemirror/view';
 import { fileTree, initialState, reduce, snapshot, type LogEntry, type UiState } from './lib/store.js';
 import { MAX_GAP_MS, ReplayPlayer, parseRecording } from './lib/replay.js';
-import { turnsFromRecording } from './lib/mock-script.js';
+import { createDemoProvider, turnsFromRecording } from './lib/mock-script.js';
 import { formatClock, formatTokens, formatUsd } from './lib/format.js';
 import { fileIcon, icons } from './ui/icons.js';
 import { openModal, toast } from './ui/dialog.js';
@@ -464,7 +457,7 @@ async function switchMode(next: Mode) {
       `${icons.demo}<span><b>Demo.</b> The real agent loop with a scripted mock model (replies rebuilt from the recording). Stop and interrupt are real; your text does not change the scripted replies. Use <b>Your key</b> for a real model.</span>`,
     );
     session = new Session({
-      provider: new MockProvider({ turns: turnsFromRecording(rec), delayMs: 1400, model: 'mock (scripted)' }),
+      provider: createDemoProvider(turnsFromRecording(rec), { delayMs: 1400 }),
       actionDelayMs: 650,
     });
     session.subscribe(apply);
