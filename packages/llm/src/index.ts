@@ -5,3 +5,4 @@ export { AnthropicProvider, type AnthropicOptions } from './anthropic.js';
 export { OpenAIProvider, type OpenAIOptions } from './openai.js';
 export { MockProvider, ScriptExhaustedError, sleep, type MockOptions, type MockTurn } from './mock.js';
 export { costUsd, addUsage, type Price } from './pricing.js';
+export { ProxyProvider } from './proxy.js';

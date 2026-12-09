@@ -164,3 +164,20 @@ describe('MemoryKey', () => {
     expect(redact('abc')).toBe('••• (3 chars)');
   });
 });
+
+describe('ProxyProvider', () => {
+  it('posts to /api/chat without any key and validates the reply', async () => {
+    const { ProxyProvider } = await import('../src/index.js');
+    const seen: Captured[] = [];
+    const p = new ProxyProvider({
+      url: 'https://proxy.example/',
+      model: 'claude-a',
+      fetch: fakeFetch(200, { text: 'ok', usage: { inputTokens: 1, outputTokens: 1 }, stopReason: 'end' }, seen),
+    });
+    expect(await p.chat({ messages, maxTokens: 10 })).toEqual({ text: 'ok', usage: { inputTokens: 1, outputTokens: 1 }, model: 'claude-a', stopReason: 'end' });
+    expect(seen[0]?.url).toBe('https://proxy.example/api/chat');
+    expect(JSON.stringify(seen[0]?.init.headers)).not.toMatch(/key|authorization/i);
+    const bad = new ProxyProvider({ url: 'https://proxy.example', model: 'm', fetch: fakeFetch(200, { nope: true }) });
+    await expect(bad.chat({ messages })).rejects.toThrow(/malformed/);
+  });
+});

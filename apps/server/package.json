@@ -1,0 +1,15 @@
+{
+  "name": "@app-forge/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional proxy for people who want server-side keys. Off by default; refuses to start unless explicitly enabled.",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@app-forge/llm": "0.1.0"
+  },
+  "license": "MIT",
+  "author": "Stanišić (stanisic-dev)"
+}
