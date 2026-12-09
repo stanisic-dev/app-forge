@@ -54,6 +54,7 @@ export function mountEditor(
     lineNumbers(),
     foldGutter(),
     highlightActiveLine(),
+    EditorView.lineWrapping,
     bracketMatching(),
     syntaxHighlighting(highlight),
     theme,

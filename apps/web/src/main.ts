@@ -82,10 +82,12 @@ $('#app').innerHTML = `
       </div>
       <p class="thinking" id="thinking" hidden>${icons.spinner}<span></span></p>
     </div>
-    <div class="section-head">${icons.plan}<h2>Plan</h2></div>
-    <ol class="plan" id="plan"></ol>
-    <div class="section-head">${icons.layers}<h2>Activity</h2></div>
-    <ol class="log" id="log"></ol>
+    <div class="agent-scroll" id="agent-scroll">
+      <div class="section-head">${icons.plan}<h2>Plan</h2></div>
+      <ol class="plan" id="plan"></ol>
+      <div class="section-head">${icons.layers}<h2>Activity</h2></div>
+      <ol class="log" id="log"></ol>
+    </div>
   </section>
   <section class="panel code" data-pane="code" aria-label="Files">
     <div class="files-col">
@@ -270,7 +272,8 @@ function renderLog() {
     el.append(li);
   }
   renderedLog = state.log.length;
-  if (state.log.length) el.lastElementChild?.scrollIntoView({ block: 'nearest' });
+  const scroller = $('#agent-scroll');
+  if (state.log.length) scroller.scrollTop = scroller.scrollHeight;
   if (!state.log.length) el.innerHTML = `<li class="empty-row">Nothing yet.</li>`;
 }
 
@@ -316,7 +319,8 @@ function renderEditor() {
   $('#path').textContent = file.path;
   $('#stats').innerHTML = `<span class="badge add">+${file.added}</span><span class="badge del">−${file.removed}</span><span class="muted">${file.before === null ? 'new file' : `change ${file.changes}`}</span>`;
   host.innerHTML = '';
-  editor = mountEditor(host, file.path, file.content, file.before, editorMode);
+  // A brand-new file has nothing to compare with: show it as code with the "new file" badge.
+  editor = mountEditor(host, file.path, file.content, file.before, file.before === null ? 'code' : editorMode);
 }
 
 function schedulePreview() {
