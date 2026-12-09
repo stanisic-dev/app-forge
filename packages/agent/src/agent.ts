@@ -62,6 +62,9 @@ export async function runAgent(opts: RunOptions): Promise<RunResult> {
   let total: Usage = { inputTokens: 0, outputTokens: 0 };
   let plan: PlanStep[] = [];
   let iterations = 0;
+  // Is the last check result still valid for the current files? Survives across iterations.
+  let lastCheck: CheckResult | null = null;
+  let checkedAfterWrite = false;
 
   const emit = (body: AgentEventBody): void => {
     const event = { v: PROTOCOL_VERSION, runId, seq: seq.next++, at: Math.round(clock()), ...body } as AgentEvent;
@@ -104,8 +107,6 @@ export async function runAgent(opts: RunOptions): Promise<RunResult> {
       if (note) emit({ type: 'note', text: note.slice(0, 600) });
       const results: string[] = [];
       let finished: string | null = null;
-      let checkedAfterWrite = true;
-      let lastCheck: CheckResult | null = null;
 
       for (let i = 0; i < actions.length; i++) {
         if (signal?.aborted) {
