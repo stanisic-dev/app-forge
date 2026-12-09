@@ -81,7 +81,7 @@ export function buildPreview(fs: VirtualFS, entry = 'index.html'): PreviewResult
   const dropped: string[] = [];
   if (source === undefined) {
     return {
-      html: `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="${PREVIEW_CSP}"></head><body style="font:14px system-ui;color:#889;display:grid;place-items:center;height:100vh;margin:0">Waiting for ${entry}…</body></html>`,
+      html: `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="${PREVIEW_CSP}"></head><body style="font:14px system-ui;color:#8896a8;background:transparent;display:grid;place-items:center;height:100vh;margin:0">Waiting for ${entry}…</body></html>`,
       csp: PREVIEW_CSP,
       dropped,
     };
