@@ -1,0 +1,13 @@
+# docker compose up web           → http://localhost:8080 (replay, demo, your key)
+# docker compose --profile proxy up  → also the optional proxy on :8787 (needs .env, see docs)
+services:
+  web:
+    build: { context: ., target: web }
+    ports: ['8080:8080']
+  proxy:
+    profiles: ['proxy']
+    build: { context: ., target: proxy }
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+    ports: ['8787:8787']
