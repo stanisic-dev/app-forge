@@ -1,0 +1,52 @@
+{
+  "name": "app-forge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Describe an app by voice or text; an agent plans it, writes the files, runs checks and shows a live sandboxed preview. Interruptible at every step.",
+  "type": "module",
+  "workspaces": [
+    "packages/llm",
+    "packages/sandbox",
+    "packages/agent",
+    "apps/web",
+    "apps/server"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @app-forge/web",
+    "build": "npm run build -w @app-forge/web",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -p packages/llm && tsc -p packages/sandbox && tsc -p packages/agent && tsc -p apps/web && tsc -p apps/server && tsc -p tools",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:private": "node tools/check-private.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm run test:coverage && npm run build && npm run test:e2e && npm run check:private"
+  },
+  "author": "Stanišić (stanisic-dev)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stanisic-dev/app-forge.git"
+  },
+  "homepage": "https://stanisic-dev.github.io/app-forge/",
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^3.2.7",
+    "acorn": "^8.19.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^3.2.7"
+  }
+}
