@@ -23,6 +23,8 @@ export interface RunOptions {
   seq?: { next: number };
   retries?: number;
   retryDelayMs?: number;
+  /** Pause between applied actions. 0 in production; the demo uses it so each edit is visible. */
+  actionDelayMs?: number;
 }
 
 export interface RunResult {
@@ -51,6 +53,7 @@ export async function runAgent(opts: RunOptions): Promise<RunResult> {
     maxTokens = 8000,
     retries = 2,
     retryDelayMs = 800,
+    actionDelayMs = 0,
   } = opts;
   const history = opts.history ?? [];
   const runId = opts.runId ?? `run-${++runCounter}`;
@@ -113,6 +116,15 @@ export async function runAgent(opts: RunOptions): Promise<RunResult> {
           const skipped = actions.length - i;
           history.push({ role: 'user', content: `[stopped by the user; ${skipped} remaining action(s) were not applied]` });
           throwIfAborted(signal);
+        }
+        if (actionDelayMs > 0 && i > 0) {
+          try {
+            await sleep(actionDelayMs, signal);
+          } catch {
+            // Aborted during the pause: record it like any other stop between actions.
+            history.push({ role: 'user', content: `[stopped by the user; ${actions.length - i} remaining action(s) were not applied]` });
+            throwIfAborted(signal);
+          }
         }
         const action = actions[i] as Action;
         switch (action.kind) {

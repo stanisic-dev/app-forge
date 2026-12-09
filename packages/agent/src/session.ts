@@ -9,6 +9,7 @@ export interface SessionOptions {
   maxIterations?: number;
   check?: (fs: VirtualFS) => CheckResult | Promise<CheckResult>;
   retryDelayMs?: number;
+  actionDelayMs?: number;
 }
 
 /**
@@ -61,6 +62,7 @@ export class Session {
       ...(this.#opts.maxIterations !== undefined ? { maxIterations: this.#opts.maxIterations } : {}),
       ...(this.#opts.check ? { check: this.#opts.check } : {}),
       ...(this.#opts.retryDelayMs !== undefined ? { retryDelayMs: this.#opts.retryDelayMs } : {}),
+      ...(this.#opts.actionDelayMs !== undefined ? { actionDelayMs: this.#opts.actionDelayMs } : {}),
       onEvent: (e) => {
         this.events.push(e);
         for (const l of this.#listeners) l(e);

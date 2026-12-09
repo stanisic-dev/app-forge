@@ -106,6 +106,24 @@ describe('runAgent', () => {
     expect(history.at(-1)?.content).toBe('[stopped by the user; 3 remaining action(s) were not applied]');
   });
 
+  it('cancels during the pause between actions (demo pacing)', async () => {
+    const fs = new VirtualFS();
+    const ac = new AbortController();
+    const provider = new MockProvider({ turns: [writeAll('<check/>')] });
+    const pending = runAgent({
+      provider,
+      fs,
+      instruction: 'x',
+      signal: ac.signal,
+      actionDelayMs: 40,
+      onEvent: (e) => {
+        if (e.type === 'file_diff' && e.path === 'style.css') setTimeout(() => ac.abort(), 5);
+      },
+    });
+    expect((await pending).reason).toBe('cancelled');
+    expect(fs.list()).toEqual(['index.html', 'style.css']);
+  });
+
   it('cancels a model call in flight without consuming the scripted turn', async () => {
     const ac = new AbortController();
     const provider = new MockProvider({ turns: ['<finish>x</finish>'], delayMs: 500 });
