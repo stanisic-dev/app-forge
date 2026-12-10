@@ -1,19 +1,40 @@
+<!-- app-forge · README styled per stanisic-dev README-STYLE.md -->
+<p align="center">
+  <a href="https://stanisic-dev.github.io/app-forge/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/media/banner-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/media/banner-light.png">
+      <img alt="app-forge — Describe an app. Watch an AI agent build it." src="docs/media/banner-dark.png" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev/app-forge/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/stanisic-dev/app-forge/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/app-forge/releases"><img alt="Release" src="https://img.shields.io/github/v/release/stanisic-dev/app-forge?style=flat-square&color=ff8a3d"></a>
+  <a href="https://github.com/stanisic-dev/app-forge"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white"></a>
+  <a href="https://stanisic-dev.github.io/app-forge/"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-ff5a1f?style=flat-square&logo=googlechrome&logoColor=white"></a>
+  <a href="https://github.com/stanisic-dev/app-forge"><img alt="Node" src="https://img.shields.io/badge/node-%E2%89%A520-339933?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/app-forge"><img alt="Vite" src="https://img.shields.io/badge/Vite-6-646cff?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/app-forge"><img alt="CodeMirror" src="https://img.shields.io/badge/CodeMirror-6-d30707?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/app-forge"><img alt="Playwright" src="https://img.shields.io/badge/e2e-Playwright-2ead33?style=flat-square"></a>
+</p>
+
 # app-forge
 
-[![CI](https://github.com/stanisic-dev/app-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/stanisic-dev/app-forge/actions/workflows/ci.yml)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
-![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
-![Vite](https://img.shields.io/badge/Vite-6-646cff)
-![CodeMirror](https://img.shields.io/badge/CodeMirror-6-d30707)
-![Playwright](https://img.shields.io/badge/e2e-Playwright-2ead33)
-![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+**Describe an app. Watch an AI agent build it.**
 
 Describe a small web app by typing or speaking. An agent plans it, writes the files, runs checks, fixes what
 fails and shows the result in a live preview. You see every step while it happens: the plan, each file change
 as a diff, the check output and the preview reloading. You can press **Stop** at any moment, or type a new
 instruction while it is still working; it stops cleanly and continues from the files it has.
 
-**Live demo:** https://stanisic-dev.github.io/app-forge/ — plays back a real recorded session (no key needed),
+<p align="center">
+  <a href="https://stanisic-dev.github.io/app-forge/"><img alt="Open the live demo" src="https://img.shields.io/badge/%E2%96%B6%20%20Live%20demo-stanisic--dev.github.io%2Fapp--forge-ff5a1f?style=for-the-badge"></a>
+</p>
+
+Plays back a real recorded session (no key needed),
 has a Demo mode that runs the real agent loop on a scripted model, and a "Your key" mode for a real model.
 
 ![app-forge: prompt, plan, diffs, preview, Stop, resume](docs/media/hero.gif)
@@ -133,6 +154,55 @@ the event stream of a real run. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE
   probes in a real browser (parent access, fetch, images, form targets, navigation); phone layout.
 - CI runs on Node 20, 22 and 24 (Linux) plus macOS and Windows, then e2e and a secrets/private-host scan.
 
+## Tech stack
+
+- TypeScript (strict), Node.js ≥ 20, Vite 6
+- CodeMirror 6 editor, sandboxed iframe preview
+- LLM agent loop with your own API key (BYOK), or a recorded replay
+- Unit tests + Playwright e2e, GitHub Actions, GitHub Pages
+
+
+## Project structure
+
+```text
+.editorconfig
+.env.example
+.gitattributes
+.nvmrc
+.prettierignore
+.prettierrc.json
+CHANGELOG.md
+CONTRIBUTING.md
+Dockerfile
+ROADMAP.md
+SECURITY.md
+apps/server/
+apps/web/
+docker-compose.yml
+e2e/byok.spec.ts
+e2e/demo.spec.ts
+e2e/helpers.ts
+e2e/layout.spec.ts
+e2e/replay.spec.ts
+e2e/sandbox.spec.ts
+e2e/tsconfig.json
+eslint.config.js
+package.json
+packages/agent/
+packages/llm/
+packages/sandbox/
+playwright.config.ts
+tools/capture-media.mjs
+tools/check-private.mjs
+tools/gh-bootstrap.json
+tools/nginx.conf
+tools/record-session.ts
+tools/release-notes.mjs
+tools/tsconfig.json
+vitest.config.ts
+docs/            the browser demo, served by GitHub Pages
+```
+
 ## Limits
 
 - Apps are single-page HTML, CSS and plain JavaScript. No npm packages, no bundler, no ES modules in the
@@ -146,6 +216,21 @@ the event stream of a real run. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE
 See [ROADMAP.md](ROADMAP.md) for what comes next, [CONTRIBUTING.md](CONTRIBUTING.md) to work on it and
 [SECURITY.md](SECURITY.md) for the threat model.
 
+## Roadmap
+
+What is planned next is in [ROADMAP.md](ROADMAP.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and pull requests are welcome. Please keep changes small and run the tests before opening a PR; a bug report with a failing input is the most useful thing you can send me.
+
 ## License
 
 MIT © Stanišić (stanisic-dev)
+
+---
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev"><img alt="stanisic-dev" src="docs/media/banner-mark.svg" width="28" height="28"></a><br>
+  <sub>Part of the <a href="https://github.com/stanisic-dev"><b>stanisic-dev</b></a> portfolio · built by Stanišić in Belgrade · <a href="mailto:stanisic.dev@gmail.com">stanisic.dev@gmail.com</a></sub>
+</p>
