@@ -161,7 +161,6 @@ the event stream of a real run. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE
 - LLM agent loop with your own API key (BYOK), or a recorded replay
 - Unit tests + Playwright e2e, GitHub Actions, GitHub Pages
 
-
 ## Project structure
 
 ```text
