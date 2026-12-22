@@ -43,11 +43,10 @@ has a Demo mode that runs the real agent loop on a scripted model, and a "Your k
 
 ## Background
 
-I build internal tools for Formion, my trading platform, and Vendreel, my AI video and content studio, with an
-app studio that turns a spoken description into a running page. Two things mattered most in daily use: seeing
-what the agent is doing _while_ it does it, and being able to stop it the moment it goes the wrong way without
-losing what was already good. The generated code also had to be kept on a short leash, because it runs right
-next to the tool that holds the API key.
+I build internal tools for Vendreel, my AI video and content studio, with an app studio that turns a spoken
+description into a running page. Two things mattered most in daily use: seeing what the agent is doing _while_ it does
+it, and being able to stop it the moment it goes the wrong way without losing what was already good. The generated
+code also had to be kept on a short leash, because it runs right next to the tool that holds the API key.
 
 This repository is that idea rebuilt from scratch as an open, tested project: a small monorepo with an agent
 loop, a provider layer, a browser sandbox and a UI, each in its own package with its own tests.
